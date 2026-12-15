@@ -27,4 +27,19 @@ public class TimerTest {
 
         ]]></code>
     </test-code>
+
+    <test-code>
+        <description>Timer typed variable without Timer constructor</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>3</expected-linenumbers>
+        <code><![CDATA[
+import java.util.Timer;
+public class TimerTest {
+    private Timer timer = lookupTimer();
+    private Timer lookupTimer() {
+        return null;
+    }
+}
+        ]]></code>
+    </test-code>
 </test-data>

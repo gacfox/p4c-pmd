@@ -42,10 +42,10 @@ public class ThreadShouldSetNameRule extends AbstractP4cJavaRule {
         if (arg instanceof ASTLambdaExpression) {
             return ((ASTLambdaExpression) arg).getArity() == 1;
         }
-        if (arg instanceof ASTMethodCall && "defaultThreadFactory".equals(((ASTMethodCall) arg).getMethodName())) {
-            return false;
-        }
-        if (arg.getText().toString().contains("defaultThreadFactory")) {
+        String text = arg.getText().toString();
+        // Executors-provided factories (defaultThreadFactory, privilegedThreadFactory, ...)
+        // do not produce meaningfully named threads.
+        if (text.contains("Executors.") || text.contains("defaultThreadFactory")) {
             return false;
         }
         if (JavaAstUtils.isSubtypeOf(arg, RejectedExecutionHandler.class)) {
@@ -54,6 +54,6 @@ public class ThreadShouldSetNameRule extends AbstractP4cJavaRule {
         if (JavaAstUtils.isSubtypeOf(arg, ThreadFactory.class)) {
             return true;
         }
-        return !arg.getText().toString().contains("Executors.new");
+        return !text.contains("Executors.new");
     }
 }

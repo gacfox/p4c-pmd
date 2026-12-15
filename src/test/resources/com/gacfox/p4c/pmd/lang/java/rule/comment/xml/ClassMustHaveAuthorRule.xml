@@ -241,4 +241,18 @@ class Two {
         <code-ref id="non-public-class"/>
     </test-code>
 
+    <code-fragment id="class-with-all-caps-author"><![CDATA[
+/**
+ * @AUTHOR keriezhang
+ * @date 2018/11/07
+ */
+public class ClassMustHaveAuthorRule {}
+    ]]>
+    </code-fragment>
+    <test-code>
+        <description>Class with all-caps author tag</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="class-with-all-caps-author"/>
+    </test-code>
+
 </test-data>

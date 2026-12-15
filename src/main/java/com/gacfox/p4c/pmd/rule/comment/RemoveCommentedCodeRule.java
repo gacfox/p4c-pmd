@@ -49,6 +49,13 @@ public class RemoveCommentedCodeRule extends AbstractP4cJavaRule {
                     suppressNext = false;
                     continue;
                 }
+                // A statement-looking comment is only treated as commented-out code when it
+                // precedes an actual statement (matching the original rule behaviour). Otherwise
+                // e.g. "// foo.bar();" above a field would be a false positive.
+                if (kind == CommentKind.STATEMENT && !(next instanceof ASTStatement)) {
+                    suppressNext = false;
+                    continue;
+                }
                 reportAt(data, next, comment.getReportLocation(), "java.comment.RemoveCommentedCodeRule.rule.msg");
             }
         }

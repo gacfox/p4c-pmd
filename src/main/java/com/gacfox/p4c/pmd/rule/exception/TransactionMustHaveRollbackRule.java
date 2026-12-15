@@ -16,7 +16,7 @@ public class TransactionMustHaveRollbackRule extends AbstractP4cJavaRule {
 
     private static final String KEY_PREFIX = "java.exception.TransactionMustHaveRollbackRule.violation.msg";
     private static final Set<String> SAFE_ATTRIBUTES = new HashSet<>(Arrays.asList(
-            "rollbackFor", "rollbackForClassName", "noRollbackFor", "noRollbackForClassName", "readOnly", "propagation"
+            "rollbackFor", "rollbackForClassName", "noRollbackFor", "noRollbackForClassName", "readOnly"
     ));
 
     @Override
@@ -57,10 +57,18 @@ public class TransactionMustHaveRollbackRule extends AbstractP4cJavaRule {
 
     private boolean hasSafeAttribute(ASTAnnotation node) {
         for (ASTMemberValuePair pair : node.getMembers()) {
-            if (SAFE_ATTRIBUTES.contains(pair.getName())) {
-                if ("noRollbackFor".equals(pair.getName()) || "noRollbackForClassName".equals(pair.getName())) {
-                    continue;
+            if ("noRollbackFor".equals(pair.getName()) || "noRollbackForClassName".equals(pair.getName())) {
+                // These describe exceptions that should NOT roll back; they do not exempt the rule.
+                continue;
+            }
+            if ("propagation".equals(pair.getName())) {
+                // Only Propagation.NOT_SUPPORTED is exempt (mirrors the original rule).
+                if (pair.getText().toString().contains("NOT_SUPPORTED")) {
+                    return true;
                 }
+                continue;
+            }
+            if (SAFE_ATTRIBUTES.contains(pair.getName())) {
                 return true;
             }
         }

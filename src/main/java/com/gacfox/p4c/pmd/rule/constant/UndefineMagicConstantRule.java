@@ -47,7 +47,8 @@ public class UndefineMagicConstantRule extends AbstractP4cJavaRule {
                 || LITERAL_WHITE_LIST.contains(image)) {
             return visitNode(node, data);
         }
-        if (isInCondition(node)) {
+        // Literals inside a variable initializer are not condition magic values.
+        if (JavaAstUtils.firstAncestor(node, ASTVariableDeclarator.class) == null && isInCondition(node)) {
             report(data, node, "java.constant.UndefineMagicConstantRule.violation.msg", image.replace("{", "'{"));
         }
         return visitNode(node, data);

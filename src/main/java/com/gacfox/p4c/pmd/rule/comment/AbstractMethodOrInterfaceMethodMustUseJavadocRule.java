@@ -23,9 +23,6 @@ public class AbstractMethodOrInterfaceMethodMustUseJavadocRule extends AbstractP
             }
             for (ASTMethodDeclaration method : cls.getDeclarations(ASTMethodDeclaration.class).toList()) {
                 if (isInterface) {
-                    if (method.hasModifiers(JModifier.DEFAULT, JModifier.STATIC)) {
-                        continue;
-                    }
                     JavadocComment javadoc = method.getJavadocComment();
                     if (javadoc == null) {
                         report(data, method, KEY_PREFIX + ".interface", method.getName());

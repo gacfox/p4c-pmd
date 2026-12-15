@@ -136,4 +136,17 @@ public class MathRandomTest extends Thread {
 
         ]]></code>
     </test-code>
+
+    <test-code>
+        <description>Math.random with fully qualified name</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>3</expected-linenumbers>
+        <code><![CDATA[
+public class MathRandomTest extends Thread {
+    private void test(){
+        double d = java.lang.Math.random();
+    }
+}
+        ]]></code>
+    </test-code>
 </test-data>

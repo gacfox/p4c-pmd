@@ -44,11 +44,7 @@ public class CommentsMustBeJavadocFormatRule extends AbstractP4cJavaRule {
 
     @Override
     public Object visit(ASTConstructorDeclaration node, Object data) {
-        String params = node.getFormalParameters().isEmpty()
-                ? ""
-                : String.join(", ", node.getFormalParameters().toList().stream()
-                .map(ASTFormalParameter::getText).toArray(String[]::new));
-        // Use parameter type + name pairs for clarity
+        // Build parameter type + name pairs for the violation message.
         StringBuilder sb = new StringBuilder();
         for (ASTFormalParameter p : node.getFormalParameters()) {
             if (sb.length() > 0) {

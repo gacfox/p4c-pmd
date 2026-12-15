@@ -147,4 +147,17 @@ public class ThreadNameTest implements ThreadFactory{
 }
         ]]></code>
     </test-code>
+
+    <test-code>
+        <description>Executors provided thread factory is not custom</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>3</expected-linenumbers>
+        <code><![CDATA[
+import java.util.concurrent.*;
+public class Pool {
+    ExecutorService pool = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS,
+            new LinkedBlockingQueue<Runnable>(), Executors.privilegedThreadFactory());
+}
+        ]]></code>
+    </test-code>
 </test-data>

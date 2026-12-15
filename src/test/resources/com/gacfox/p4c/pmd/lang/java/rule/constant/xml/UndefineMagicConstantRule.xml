@@ -78,4 +78,19 @@
         <code-ref id="constants-err-2"/>
     </test-code>
 
+    <code-fragment id="loop-initializer-ignored"><![CDATA[
+public class Foo {
+    void m() {
+        for (int i = 100; i < 200; i++) {
+        }
+    }
+}
+    ]]></code-fragment>
+    <test-code>
+        <description>Literal in loop initializer is not a condition magic value</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>3</expected-linenumbers>
+        <code-ref id="loop-initializer-ignored"/>
+    </test-code>
+
 </test-data>

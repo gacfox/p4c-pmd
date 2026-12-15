@@ -43,16 +43,24 @@ public class UnsupportedExceptionWithModifyAsListRule extends AbstractP4cJavaRul
         if (!(call instanceof QualifiableExpression)) {
             return false;
         }
+        String method = call.getMethodName();
         net.sourceforge.pmd.lang.java.ast.ASTExpression qualifier = ((QualifiableExpression) call).getQualifier();
-        if (qualifier == null) {
-            return false;
+        String canonical = qualifier == null ? null
+                : JavaAstUtils.canonicalName(JavaAstUtils.typeOf(qualifier));
+        if ("asList".equals(method)) {
+            if (qualifier != null && ("Arrays".equals(qualifier.getText().toString())
+                    || "java.util.Arrays".equals(canonical))) {
+                return true;
+            }
+            // Static import: Arrays.asList(...)
+            String owner = call.getMethodType() == null ? null
+                    : JavaAstUtils.canonicalName(call.getMethodType().getDeclaringType());
+            return "java.util.Arrays".equals(owner);
         }
-        if ("Arrays".equals(qualifier.getText().toString()) && "asList".equals(call.getMethodName())) {
+        if ("java.util.List".equals(canonical) && "of".equals(method)) {
             return true;
         }
-        String canonical = JavaAstUtils.canonicalName(JavaAstUtils.typeOf(qualifier));
-        return "java.util.List".equals(canonical) && "of".equals(call.getMethodName())
-                || "java.util.Collections".equals(canonical)
-                && ("singletonList".equals(call.getMethodName()) || "unmodifiableList".equals(call.getMethodName()));
+        return "java.util.Collections".equals(canonical)
+                && ("singletonList".equals(method) || "unmodifiableList".equals(method));
     }
 }

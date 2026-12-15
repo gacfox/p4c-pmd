@@ -43,4 +43,18 @@ public class Test {
         <code-ref id="normal-use-of-math-random"/>
     </test-code>
 
+    <code-fragment id="fully-qualified-math-random"><![CDATA[
+public class Foo {
+    long m() {
+        return (long) (java.lang.Math.random() * 100);
+    }
+}
+    ]]></code-fragment>
+    <test-code>
+        <description>Fully qualified Math.random scaled and cast</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>3</expected-linenumbers>
+        <code-ref id="fully-qualified-math-random"/>
+    </test-code>
+
 </test-data>

@@ -19,9 +19,16 @@ public class AvoidMissUseOfMathRandomRule extends AbstractP4cJavaRule {
             if (infix.getOperator() != BinaryOp.MUL) {
                 return false;
             }
-            boolean hasRandom = JavaAstUtils.descendantsAndSelf(infix, ASTMethodCall.class).any(call ->
-                    "random".equals(call.getMethodName()) && JavaAstUtils.getQualifier(call) != null
-                            && "Math".equals(JavaAstUtils.getQualifier(call).getText().toString()));
+            boolean hasRandom = JavaAstUtils.descendantsAndSelf(infix, ASTMethodCall.class).any(call -> {
+                if (!"random".equals(call.getMethodName()) || JavaAstUtils.getQualifier(call) == null) {
+                    return false;
+                }
+                if (JavaAstUtils.isType(JavaAstUtils.getQualifier(call), Math.class)) {
+                    return true;
+                }
+                String text = JavaAstUtils.getQualifier(call).getText().toString();
+                return "Math".equals(text) || "java.lang.Math".equals(text);
+            });
             boolean hasNumber = JavaAstUtils.descendantsAndSelf(infix, ASTNumericLiteral.class).nonEmpty();
             return hasRandom && hasNumber;
         })) {

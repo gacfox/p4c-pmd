@@ -22,8 +22,7 @@ public class AvoidConcurrentCompetitionRandomRule extends AbstractP4cJavaRule {
             if (JavaAstUtils.firstAncestor(call, ASTFieldDeclaration.class) != null) {
                 continue;
             }
-            if ("random".equals(call.getMethodName()) && JavaAstUtils.getQualifier(call) != null
-                    && "Math".equals(JavaAstUtils.getQualifier(call).getText().toString())) {
+            if ("random".equals(call.getMethodName()) && isMathQualifier(call)) {
                 report(data, call, "java.concurrent.AvoidConcurrentCompetitionRandomRule.violation.msg.math.random");
             }
         }
@@ -42,5 +41,18 @@ public class AvoidConcurrentCompetitionRandomRule extends AbstractP4cJavaRule {
             }
         }
         return super.visit(node, data);
+    }
+
+    private boolean isMathQualifier(ASTMethodCall call) {
+        ASTExpression qualifier = JavaAstUtils.getQualifier(call);
+        if (qualifier == null) {
+            return false;
+        }
+        if (JavaAstUtils.isType(qualifier, Math.class)) {
+            return true;
+        }
+        // Fallback for sources without a resolvable java.lang.Math symbol.
+        String text = qualifier.getText().toString();
+        return "Math".equals(text) || "java.lang.Math".equals(text);
     }
 }

@@ -15,8 +15,10 @@ public class IbatisMethodQueryForListRule extends AbstractP4cJavaRule {
             return super.visit(node, data);
         }
         if (!(node.getArguments().get(0) instanceof ASTStringLiteral)
-                || !(node.getArguments().get(1) instanceof ASTNumericLiteral)
-                || !(node.getArguments().get(2) instanceof ASTNumericLiteral)) {
+                || !JavaAstUtils.isPrimitive(node.getArguments().get(1),
+                        net.sourceforge.pmd.lang.java.types.JPrimitiveType.PrimitiveTypeKind.INT)
+                || !JavaAstUtils.isPrimitive(node.getArguments().get(2),
+                        net.sourceforge.pmd.lang.java.types.JPrimitiveType.PrimitiveTypeKind.INT)) {
             return super.visit(node, data);
         }
         ASTVariableId target = JavaAstUtils.resolveVariable(JavaAstUtils.getQualifier(node));

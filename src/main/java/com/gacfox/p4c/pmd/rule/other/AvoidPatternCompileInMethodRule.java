@@ -17,10 +17,15 @@ public class AvoidPatternCompileInMethodRule extends AbstractP4cJavaRule {
     @Override
     public Object visit(ASTMethodCall node, Object data) {
         if (!"compile".equals(node.getMethodName())
-                || JavaAstUtils.firstAncestor(node, ASTMethodDeclaration.class) == null
-                || !JavaAstUtils.isType(JavaAstUtils.getQualifier(node), Pattern.class)
-                && !"Pattern".equals(String.valueOf(JavaAstUtils.getQualifier(node)))) {
+                || JavaAstUtils.firstAncestor(node, ASTMethodDeclaration.class) == null) {
             return super.visit(node, data);
+        }
+        if (!JavaAstUtils.isType(JavaAstUtils.getQualifier(node), Pattern.class)) {
+            String qualifierText = JavaAstUtils.getQualifier(node) == null ? null
+                    : JavaAstUtils.getQualifier(node).getText().toString();
+            if (!"Pattern".equals(qualifierText) && !"java.util.regex.Pattern".equals(qualifierText)) {
+                return super.visit(node, data);
+            }
         }
         if (node.getArguments().getNumChildren() == 1 && node.getArguments().get(0) instanceof ASTStringLiteral) {
             ASTLocalVariableDeclaration localDecl = JavaAstUtils.firstAncestor(node, ASTLocalVariableDeclaration.class);

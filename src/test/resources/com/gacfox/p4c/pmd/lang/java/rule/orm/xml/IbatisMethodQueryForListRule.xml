@@ -25,4 +25,19 @@ public class IStudentDaoImpl implements IStudentDao {
         <expected-linenumbers>4,10</expected-linenumbers>
         <code-ref id="IbatisMethodQueryForListRule"/>
     </test-code>
+
+    <code-fragment id="long-arguments"><![CDATA[
+import com.ibatis.sqlmap.client.SqlMapClient;
+public class Foo {
+    private SqlMapClient client;
+    void m() {
+        client.queryForList("stmt", 0L, 10L);
+    }
+}
+    ]]></code-fragment>
+    <test-code>
+        <description>queryForList with long start/size is not the int overload</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="long-arguments"/>
+    </test-code>
 </test-data>

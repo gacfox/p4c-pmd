@@ -139,4 +139,17 @@ public class Test {
         <code-ref id="code-in-pre-tag"/>
     </test-code>
 
+    <code-fragment id="statement-comment-before-field"><![CDATA[
+public class Test {
+    // foo.bar();
+    private int count;
+}
+    ]]>
+    </code-fragment>
+    <test-code>
+        <description>Statement-looking comment before a field is not commented code</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="statement-comment-before-field"/>
+    </test-code>
+
 </test-data>

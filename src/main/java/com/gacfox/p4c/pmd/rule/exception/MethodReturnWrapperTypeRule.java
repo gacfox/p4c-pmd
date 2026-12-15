@@ -29,8 +29,14 @@ public class MethodReturnWrapperTypeRule extends AbstractP4cJavaRule {
             if (returnedVar == null) {
                 continue;
             }
+            if (!returnedVar.isLocalVariable() || returnedVar.isField()) {
+                continue;
+            }
+            if (JavaAstUtils.firstAncestor(returnedVar, ASTMethodDeclaration.class) != node) {
+                continue;
+            }
             ASTLocalVariableDeclaration localDecl = JavaAstUtils.firstAncestor(returnedVar, ASTLocalVariableDeclaration.class);
-            if (localDecl == null || JavaAstUtils.firstAncestor(returnedVar, ASTMethodDeclaration.class) != node) {
+            if (localDecl == null) {
                 continue;
             }
             String localTypeName = JavaAstUtils.canonicalName(JavaAstUtils.typeOf(localDecl.getTypeNode()));

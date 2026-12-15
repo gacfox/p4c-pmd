@@ -180,4 +180,31 @@ public void test(){
 }
         ]]></code>
     </test-code>
+
+    <test-code>
+        <description>propagation REQUIRED still needs rollbackFor</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>4</expected-linenumbers>
+        <code><![CDATA[
+import org.springframework.transaction.annotation.Transactional;
+public class Foo {
+    @Transactional(propagation = Propagation.REQUIRED)
+    public void m() {
+    }
+}
+        ]]></code>
+    </test-code>
+
+    <test-code>
+        <description>propagation NOT_SUPPORTED is exempt</description>
+        <expected-problems>0</expected-problems>
+        <code><![CDATA[
+import org.springframework.transaction.annotation.Transactional;
+public class Foo {
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+    public void m() {
+    }
+}
+        ]]></code>
+    </test-code>
 </test-data>

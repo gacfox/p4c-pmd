@@ -130,4 +130,32 @@ public class CommentsMustBeJavadocFormat {
         <code-ref id="ignore-comments-behind-statements"/>
     </test-code>
 
+    <code-fragment id="constructor-with-parameters-non-javadoc"><![CDATA[
+public class CommentsMustBeJavadocFormat {
+    /* bad */
+    public CommentsMustBeJavadocFormat(int value) {
+    }
+}
+    ]]>
+    </code-fragment>
+    <test-code>
+        <description>Constructor with parameters using non-javadoc comment</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>2</expected-linenumbers>
+        <code-ref id="constructor-with-parameters-non-javadoc"/>
+    </test-code>
+
+    <code-fragment id="constructor-with-parameters-no-comment"><![CDATA[
+public class CommentsMustBeJavadocFormat {
+    public CommentsMustBeJavadocFormat(int value) {
+    }
+}
+    ]]>
+    </code-fragment>
+    <test-code>
+        <description>Constructor with parameters without comment must not crash</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="constructor-with-parameters-no-comment"/>
+    </test-code>
+
 </test-data>

@@ -40,11 +40,11 @@ public class ThreadLocalShouldRemoveRule extends AbstractP4cJavaRule {
             return false;
         }
         for (ASTMethodCall call : decl.getInitializer().descendantsOrSelf().filterIs(ASTMethodCall.class).toList()) {
-            if ("withInitial".equals(call.getMethodName()) || "initialValue".equals(call.getMethodName())) {
+            if ("withInitial".equals(call.getMethodName())) {
                 return true;
             }
         }
-        return decl.getInitializer().descendants(ASTTypeBody.class).nonEmpty()
-                || decl.getInitializer().descendants(net.sourceforge.pmd.lang.java.ast.ASTAnonymousClassDeclaration.class).nonEmpty();
+        // An anonymous subclass that overrides initialValue() has a safe default value.
+        return decl.getInitializer().getText().toString().contains("initialValue");
     }
 }

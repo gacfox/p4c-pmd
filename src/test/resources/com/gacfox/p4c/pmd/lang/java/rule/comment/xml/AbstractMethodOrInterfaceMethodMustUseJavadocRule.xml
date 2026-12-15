@@ -213,4 +213,22 @@ public interface Stage {
         <expected-problems>0</expected-problems>
         <code-ref id="java8-interface"/>
     </test-code>
+
+    <code-fragment id="interface-default-and-static-without-comment"><![CDATA[
+public interface Stage {
+    default boolean isCanSkip() {
+        return true;
+    }
+
+    static void helper() {
+    }
+}
+    ]]>
+    </code-fragment>
+    <test-code>
+        <description>Interface default and static methods without javadoc</description>
+        <expected-problems>2</expected-problems>
+        <expected-linenumbers>2,6</expected-linenumbers>
+        <code-ref id="interface-default-and-static-without-comment"/>
+    </test-code>
 </test-data>

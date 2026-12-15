@@ -84,4 +84,16 @@ public class ThreadLocalTest {
 
         ]]></code>
     </test-code>
+
+    <test-code>
+        <description>empty anonymous ThreadLocal subclass without remove</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>2</expected-linenumbers>
+        <code><![CDATA[
+public class ThreadLocalTest {
+    private static ThreadLocal<String> EMPTY = new ThreadLocal<String>() {
+    };
+}
+        ]]></code>
+    </test-code>
 </test-data>

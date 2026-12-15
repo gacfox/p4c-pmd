@@ -51,4 +51,20 @@
         <code-ref id="sets-UnsupportedExceptionWithModifyAsListRule-warn"/>
     </test-code>
 
+    <code-fragment id="fully-qualified-as-list"><![CDATA[
+import java.util.List;
+public class Foo {
+    void m() {
+        List<String> list = java.util.Arrays.asList("a");
+        list.add("b");
+    }
+}
+    ]]></code-fragment>
+    <test-code>
+        <description>Fully qualified Arrays.asList is fixed-size</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>5</expected-linenumbers>
+        <code-ref id="fully-qualified-as-list"/>
+    </test-code>
+
 </test-data>

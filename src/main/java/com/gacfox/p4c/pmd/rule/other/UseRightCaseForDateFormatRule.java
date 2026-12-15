@@ -3,6 +3,7 @@ package com.gacfox.p4c.pmd.rule.other;
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
 import net.sourceforge.pmd.lang.java.ast.ASTConstructorCall;
+import net.sourceforge.pmd.lang.java.ast.ASTExpression;
 import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
 import net.sourceforge.pmd.lang.java.ast.ASTStringLiteral;
 
@@ -26,12 +27,22 @@ public class UseRightCaseForDateFormatRule extends AbstractP4cJavaRule {
     @Override
     public Object visit(ASTMethodCall node, Object data) {
         if ("ofPattern".equals(node.getMethodName())
-                && (JavaAstUtils.isType(JavaAstUtils.getQualifier(node), DateTimeFormatter.class)
-                || "DateTimeFormatter".equals(String.valueOf(JavaAstUtils.getQualifier(node))))
+                && isDateTimeFormatter(JavaAstUtils.getQualifier(node))
                 && node.getArguments().getNumChildren() >= 1 && node.getArguments().get(0) instanceof ASTStringLiteral) {
             checkPattern(node, (ASTStringLiteral) node.getArguments().get(0), data);
         }
         return super.visit(node, data);
+    }
+
+    private boolean isDateTimeFormatter(net.sourceforge.pmd.lang.java.ast.ASTExpression qualifier) {
+        if (JavaAstUtils.isType(qualifier, DateTimeFormatter.class)) {
+            return true;
+        }
+        if (qualifier == null) {
+            return false;
+        }
+        String text = qualifier.getText().toString();
+        return "DateTimeFormatter".equals(text) || "java.time.format.DateTimeFormatter".equals(text);
     }
 
     private void checkPattern(net.sourceforge.pmd.lang.ast.Node node, ASTStringLiteral literal, Object data) {

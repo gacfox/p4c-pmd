@@ -10,7 +10,8 @@ import java.util.regex.Pattern;
  */
 public class ClassMustHaveAuthorRule extends AbstractP4cJavaRule {
 
-    private static final Pattern AUTHOR_PATTERN = Pattern.compile(".*@[Aa]uthor.*", Pattern.DOTALL);
+    private static final Pattern AUTHOR_PATTERN = Pattern.compile(".*@author.*",
+            Pattern.DOTALL | Pattern.CASE_INSENSITIVE);
     private static final String KEY_PREFIX = "java.comment.ClassMustHaveAuthorRule.violation.msg";
 
     @Override

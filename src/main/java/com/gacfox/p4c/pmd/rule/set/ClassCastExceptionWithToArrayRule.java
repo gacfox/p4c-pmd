@@ -1,6 +1,7 @@
 package com.gacfox.p4c.pmd.rule.set;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
+import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
 import net.sourceforge.pmd.lang.java.ast.ASTArrayType;
 import net.sourceforge.pmd.lang.java.ast.ASTCastExpression;
 import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
@@ -20,8 +21,9 @@ public class ClassCastExceptionWithToArrayRule extends AbstractP4cJavaRule {
         if (arrayType.getElementType() instanceof ASTPrimitiveType) {
             return super.visit(node, data);
         }
-        if ("Object".equals(arrayType.getElementType().getText().toString())
-                && arrayType.getDimensions().getNumChildren() == 1) {
+        boolean objectArray = JavaAstUtils.isType(arrayType.getElementType(), Object.class)
+                || "Object".equals(arrayType.getElementType().getText().toString());
+        if (objectArray && arrayType.getDimensions().getNumChildren() == 1) {
             return super.visit(node, data);
         }
         ASTMethodCall call = node.firstChild(ASTMethodCall.class);
