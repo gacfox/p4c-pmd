@@ -3,8 +3,8 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
 
-	<code-fragment id="pojo-field-has-primitive-type">
-		<![CDATA[
+    <code-fragment id="pojo-field-has-primitive-type">
+        <![CDATA[
 	public class FooDO {
 		private static final int age;		// OK
 		private String tom; 				// OK
@@ -26,12 +26,12 @@
 		}
 	}
 		]]>
-	</code-fragment>
-	<test-code>
-		<description>POJO has primitive type fields</description>
-		<expected-problems>3</expected-problems>
-		<expected-linenumbers>4,5,14</expected-linenumbers>
-		<code-ref id="pojo-field-has-primitive-type" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>POJO has primitive type fields</description>
+        <expected-problems>3</expected-problems>
+        <expected-linenumbers>4,5,14</expected-linenumbers>
+        <code-ref id="pojo-field-has-primitive-type"/>
+    </test-code>
 
 </test-data>

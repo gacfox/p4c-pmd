@@ -1,16 +1,9 @@
 package com.gacfox.p4c.pmd.rule.flowcontrol;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.List;
-import net.sourceforge.pmd.lang.java.ast.ASTBreakStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTContinueStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTIfStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTReturnStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTSwitchBranch;
-import net.sourceforge.pmd.lang.java.ast.ASTSwitchFallthroughBranch;
-import net.sourceforge.pmd.lang.java.ast.ASTSwitchStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTThrowStatement;
 
 /**
  * Each case in a traditional switch statement must terminate (break/return/throw/continue)
@@ -48,16 +41,16 @@ public class SwitchStatementRule extends AbstractP4cJavaRule {
 
     private boolean terminates(ASTStatement stmt) {
         if (stmt instanceof ASTBreakStatement || stmt instanceof ASTReturnStatement
-            || stmt instanceof ASTContinueStatement || stmt instanceof ASTThrowStatement) {
+                || stmt instanceof ASTContinueStatement || stmt instanceof ASTThrowStatement) {
             return true;
         }
         if (stmt instanceof ASTIfStatement) {
             ASTIfStatement ifStmt = (ASTIfStatement) stmt;
             ASTStatement elseBranch = ifStmt.getElseBranch();
             return ifStmt.hasElse()
-                && terminates(ifStmt.getThenBranch())
-                && elseBranch != null
-                && terminates(elseBranch);
+                    && terminates(ifStmt.getThenBranch())
+                    && elseBranch != null
+                    && terminates(elseBranch);
         }
         if (stmt instanceof net.sourceforge.pmd.lang.java.ast.ASTBlock) {
             List<ASTStatement> statements = ((net.sourceforge.pmd.lang.java.ast.ASTBlock) stmt).toList();

@@ -2,10 +2,11 @@ package com.gacfox.p4c.pmd.rule.oop;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
-import java.math.BigDecimal;
 import net.sourceforge.pmd.lang.java.ast.ASTConstructorCall;
 import net.sourceforge.pmd.lang.java.ast.ASTExpression;
 import net.sourceforge.pmd.lang.java.types.JPrimitiveType;
+
+import java.math.BigDecimal;
 
 /**
  * Avoid new BigDecimal(double) / new BigDecimal(float) due to precision loss.
@@ -19,7 +20,7 @@ public class BigDecimalAvoidDoubleConstructorRule extends AbstractP4cJavaRule {
         }
         ASTExpression arg = node.getArguments().get(0);
         if (JavaAstUtils.isPrimitive(arg, JPrimitiveType.PrimitiveTypeKind.DOUBLE, JPrimitiveType.PrimitiveTypeKind.FLOAT)
-            || JavaAstUtils.isType(arg, Double.class) || JavaAstUtils.isType(arg, Float.class)) {
+                || JavaAstUtils.isType(arg, Double.class) || JavaAstUtils.isType(arg, Float.class)) {
             report(data, node, "java.oop.BigDecimalAvoidDoubleConstructorRule.violation.msg");
         }
         return super.visit(node, data);
@@ -27,6 +28,6 @@ public class BigDecimalAvoidDoubleConstructorRule extends AbstractP4cJavaRule {
 
     private boolean isBigDecimal(ASTConstructorCall node) {
         return JavaAstUtils.isType(node, BigDecimal.class)
-            || "BigDecimal".equals(node.getTypeNode().getSimpleName());
+                || "BigDecimal".equals(node.getTypeNode().getSimpleName());
     }
 }

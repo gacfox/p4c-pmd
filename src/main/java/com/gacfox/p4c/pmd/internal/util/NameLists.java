@@ -2,14 +2,10 @@ package com.gacfox.p4c.pmd.internal.util;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-import java.util.Properties;
-import java.util.Set;
-import java.util.HashSet;
+import java.util.*;
 
 /**
  * Typed access to rule whitelist/blacklist constants in namelist.properties.
@@ -39,7 +35,8 @@ public final class NameLists {
         if (json == null) {
             return Collections.emptyList();
         }
-        return GSON.fromJson(json, new TypeToken<List<String>>() { }.getType());
+        return GSON.fromJson(json, new TypeToken<List<String>>() {
+        }.getType());
     }
 
     public static Set<String> getSet(String key) {

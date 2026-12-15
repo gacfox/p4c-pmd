@@ -2,14 +2,11 @@ package com.gacfox.p4c.pmd.rule.set;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTVariableDeclarator;
-import net.sourceforge.pmd.lang.java.ast.ASTVariableId;
-import net.sourceforge.pmd.lang.java.ast.QualifiableExpression;
 
 /**
  * Lists created via Arrays.asList() / List.of() are fixed-size; calling add/remove/clear throws UnsupportedOperationException.
@@ -31,11 +28,11 @@ public class UnsupportedExceptionWithModifyAsListRule extends AbstractP4cJavaRul
             }
             for (ASTMethodCall call : node.descendants(ASTMethodCall.class).toList()) {
                 if (call.getBeginLine() >= initCall.getBeginLine()
-                    && MODIFY_METHODS.contains(call.getMethodName())
-                    && call instanceof QualifiableExpression
-                    && JavaAstUtils.isSameVariable(((QualifiableExpression) call).getQualifier(), var)) {
+                        && MODIFY_METHODS.contains(call.getMethodName())
+                        && call instanceof QualifiableExpression
+                        && JavaAstUtils.isSameVariable(((QualifiableExpression) call).getQualifier(), var)) {
                     report(data, call, "java.set.UnsupportedExceptionWithModifyAsListRule.violation.msg",
-                        var.getName() + "." + call.getMethodName());
+                            var.getName() + "." + call.getMethodName());
                 }
             }
         }
@@ -55,7 +52,7 @@ public class UnsupportedExceptionWithModifyAsListRule extends AbstractP4cJavaRul
         }
         String canonical = JavaAstUtils.canonicalName(JavaAstUtils.typeOf(qualifier));
         return "java.util.List".equals(canonical) && "of".equals(call.getMethodName())
-            || "java.util.Collections".equals(canonical)
-            && ("singletonList".equals(call.getMethodName()) || "unmodifiableList".equals(call.getMethodName()));
+                || "java.util.Collections".equals(canonical)
+                && ("singletonList".equals(call.getMethodName()) || "unmodifiableList".equals(call.getMethodName()));
     }
 }

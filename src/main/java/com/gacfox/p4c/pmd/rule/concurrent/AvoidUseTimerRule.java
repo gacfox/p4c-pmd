@@ -2,8 +2,9 @@ package com.gacfox.p4c.pmd.rule.concurrent;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
-import java.util.Timer;
 import net.sourceforge.pmd.lang.java.ast.ASTConstructorCall;
+
+import java.util.Timer;
 
 /**
  * Prefer ScheduledExecutorService over java.util.Timer.

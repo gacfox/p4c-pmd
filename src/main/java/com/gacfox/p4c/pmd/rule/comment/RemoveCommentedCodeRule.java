@@ -2,19 +2,11 @@ package com.gacfox.p4c.pmd.rule.comment;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
-import net.sourceforge.pmd.lang.java.ast.ASTClassDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit;
-import net.sourceforge.pmd.lang.java.ast.ASTConstructorDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTFieldDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTImportDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTTypeBody;
-import net.sourceforge.pmd.lang.java.ast.JavaComment;
-import net.sourceforge.pmd.lang.java.ast.JavaNode;
 
 /**
  * Obsolete commented-out code (imports, fields, methods, statements) should be removed.
@@ -26,7 +18,7 @@ public class RemoveCommentedCodeRule extends AbstractP4cJavaRule {
     private static final Pattern IMPORT_PATTERN = Pattern.compile(".*import\\s+(static\\s+)?(\\w+\\.)*\\w+;.*", Pattern.DOTALL);
     private static final Pattern FIELD_PATTERN = Pattern.compile(".*private\\s+\\w+\\s+\\w+\\s*;.*", Pattern.DOTALL);
     private static final Pattern METHOD_PATTERN = Pattern.compile(
-        ".*(public|protected|private)\\s+\\w+\\s+\\w+\\s*\\(.*\\)\\s*\\{.*", Pattern.DOTALL);
+            ".*(public|protected|private)\\s+\\w+\\s+\\w+\\s*\\(.*\\)\\s*\\{.*", Pattern.DOTALL);
     private static final Pattern STATEMENT_PATTERN = Pattern.compile(".*\\.\\w+\\s*\\(.*\\);\\s*", Pattern.DOTALL);
 
     @Override
@@ -85,8 +77,8 @@ public class RemoveCommentedCodeRule extends AbstractP4cJavaRule {
         for (JavaNode candidate : declarations) {
             if (candidate.getBeginLine() >= commentEnd) {
                 if (kind == CommentKind.STATEMENT && candidate instanceof ASTStatement
-                    && JavaAstUtils.firstAncestor(candidate, ASTTypeBody.class) != null
-                    && candidate.getBeginLine() == commentEnd) {
+                        && JavaAstUtils.firstAncestor(candidate, ASTTypeBody.class) != null
+                        && candidate.getBeginLine() == commentEnd) {
                     continue;
                 }
                 if (best == null || candidate.compareLocation(best) < 0) {

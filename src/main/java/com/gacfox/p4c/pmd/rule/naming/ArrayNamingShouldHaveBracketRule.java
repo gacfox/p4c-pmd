@@ -12,7 +12,7 @@ public class ArrayNamingShouldHaveBracketRule extends AbstractP4cJavaRule {
     @Override
     public Object visit(ASTVariableId node, Object data) {
         if (node.getExtraDimensions() != null && node.getExtraDimensions().getNumChildren() > 0
-            && !(node.getTypeNode() instanceof ASTArrayType)) {
+                && !(node.getTypeNode() instanceof ASTArrayType)) {
             report(data, node, "java.naming.ArrayNamingShouldHaveBracketRule.violation.msg", node.getName());
         }
         return super.visit(node, data);

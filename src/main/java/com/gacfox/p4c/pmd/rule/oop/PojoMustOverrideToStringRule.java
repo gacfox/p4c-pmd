@@ -2,18 +2,11 @@ package com.gacfox.p4c.pmd.rule.oop;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.util.PojoUtils;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
-import net.sourceforge.pmd.lang.java.ast.ASTAnnotation;
-import net.sourceforge.pmd.lang.java.ast.ASTClassDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTClassType;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTSuperExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTTypeDeclaration;
-import net.sourceforge.pmd.lang.java.ast.JModifier;
-import net.sourceforge.pmd.lang.java.ast.ModifierOwner;
 
 /**
  * POJO classes must override toString() (or use Lombok @Data / @ToString).
@@ -35,7 +28,7 @@ public class PojoMustOverrideToStringRule extends AbstractP4cJavaRule {
         } else {
             ASTClassType superClassNode = node.getSuperClassTypeNode();
             if (superClassNode != null && PojoUtils.isPojo(superClassNode.getSimpleName())
-                && !callsSuperToString(toStringMethod)) {
+                    && !callsSuperToString(toStringMethod)) {
                 report(data, toStringMethod, KEY_PREFIX + ".usesuper");
             }
         }
@@ -45,9 +38,9 @@ public class PojoMustOverrideToStringRule extends AbstractP4cJavaRule {
     private boolean hasLombokAnnotation(ASTTypeDeclaration node) {
         for (ASTAnnotation ann : node.getDeclaredAnnotations().toList()) {
             if (LOMBOK_TO_STRING.contains(ann.getSimpleName())
-                && (ann.getTypeNode().getText().toString().startsWith("lombok.")
+                    && (ann.getTypeNode().getText().toString().startsWith("lombok.")
                     || node.getRoot().children(net.sourceforge.pmd.lang.java.ast.ASTImportDeclaration.class)
-                        .any(i -> "lombok".equals(i.getImportedName())
+                    .any(i -> "lombok".equals(i.getImportedName())
                             || ("lombok." + ann.getSimpleName()).equals(i.getImportedName())))) {
                 return true;
             }
@@ -58,8 +51,8 @@ public class PojoMustOverrideToStringRule extends AbstractP4cJavaRule {
     private ASTMethodDeclaration findToStringMethod(ASTClassDeclaration node) {
         for (ASTMethodDeclaration method : node.getDeclarations(ASTMethodDeclaration.class).toList()) {
             if ("toString".equals(method.getName()) && method.getArity() == 0
-                && method.hasVisibility(ModifierOwner.Visibility.V_PUBLIC)
-                && !method.hasModifiers(JModifier.STATIC)) {
+                    && method.hasVisibility(ModifierOwner.Visibility.V_PUBLIC)
+                    && !method.hasModifiers(JModifier.STATIC)) {
                 return method;
             }
         }
@@ -71,8 +64,8 @@ public class PojoMustOverrideToStringRule extends AbstractP4cJavaRule {
             return false;
         }
         return method.getBody().descendants(ASTMethodCall.class).any(call ->
-            "toString".equals(call.getMethodName())
-                && call instanceof net.sourceforge.pmd.lang.java.ast.QualifiableExpression
-                && ((net.sourceforge.pmd.lang.java.ast.QualifiableExpression) call).getQualifier() instanceof ASTSuperExpression);
+                "toString".equals(call.getMethodName())
+                        && call instanceof net.sourceforge.pmd.lang.java.ast.QualifiableExpression
+                        && ((net.sourceforge.pmd.lang.java.ast.QualifiableExpression) call).getQualifier() instanceof ASTSuperExpression);
     }
 }

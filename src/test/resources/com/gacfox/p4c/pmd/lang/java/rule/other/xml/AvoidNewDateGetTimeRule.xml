@@ -3,7 +3,7 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
 
-	<code-fragment id="use-new-date-get-time"><![CDATA[
+    <code-fragment id="use-new-date-get-time"><![CDATA[
 import java.util.Date;
 public class AvoidNewDateGetTimeRule {
     public void test() {
@@ -11,17 +11,17 @@ public class AvoidNewDateGetTimeRule {
     }
 }
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>Use new Date().getTime()</description>
-		<expected-problems>1</expected-problems>
-		<expected-linenumbers>4</expected-linenumbers>
-		<code-ref id="use-new-date-get-time" />
-	</test-code>
+    <test-code>
+        <description>Use new Date().getTime()</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>4</expected-linenumbers>
+        <code-ref id="use-new-date-get-time"/>
+    </test-code>
 
 
-	<code-fragment id="not-use-new-date-get-time"><![CDATA[
+    <code-fragment id="not-use-new-date-get-time"><![CDATA[
 import java.util.Date;
 public class AvoidNewDateGetTimeRule {
     public void test() {
@@ -29,11 +29,11 @@ public class AvoidNewDateGetTimeRule {
     }
 }
     ]]>
-	</code-fragment>
-	<test-code>
-		<description>Not using newDate().getTime()</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="not-use-new-date-get-time" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>Not using newDate().getTime()</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="not-use-new-date-get-time"/>
+    </test-code>
 
 </test-data>

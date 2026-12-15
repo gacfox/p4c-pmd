@@ -3,7 +3,7 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
 
-	<code-fragment id="sets-CollectionInitShouldAssignCapacityRule-ok"><![CDATA[
+    <code-fragment id="sets-CollectionInitShouldAssignCapacityRule-ok"><![CDATA[
 	    public class Foo {
 	    	Map<String,  String> map = new HashMap<String,  String>();
             private void method(long aLong) {
@@ -13,15 +13,15 @@
             }
         }
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>sets-CollectionInitShouldAssignCapacityRule-ok.</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="sets-CollectionInitShouldAssignCapacityRule-ok" />
-	</test-code>
+    <test-code>
+        <description>sets-CollectionInitShouldAssignCapacityRule-ok.</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="sets-CollectionInitShouldAssignCapacityRule-ok"/>
+    </test-code>
 
-	<code-fragment id="sets-CollectionInitShouldAssignCapacityRule-warn"><![CDATA[
+    <code-fragment id="sets-CollectionInitShouldAssignCapacityRule-warn"><![CDATA[
   	  public class Foo {
            private void method1() {
 		       Map<String,  String> map = new HashMap<String,  String>();
@@ -29,13 +29,13 @@
            }
       }
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>sets-CollectionInitShouldAssignCapacityRule-warn.</description>
-		<expected-problems>2</expected-problems>
-		<expected-linenumbers>3,4</expected-linenumbers>
-		<code-ref id="sets-CollectionInitShouldAssignCapacityRule-warn" />
-	</test-code>
+    <test-code>
+        <description>sets-CollectionInitShouldAssignCapacityRule-warn.</description>
+        <expected-problems>2</expected-problems>
+        <expected-linenumbers>3,4</expected-linenumbers>
+        <code-ref id="sets-CollectionInitShouldAssignCapacityRule-warn"/>
+    </test-code>
 
 </test-data>

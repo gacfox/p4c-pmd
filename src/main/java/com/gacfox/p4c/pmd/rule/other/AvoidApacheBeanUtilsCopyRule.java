@@ -19,10 +19,10 @@ public class AvoidApacheBeanUtilsCopyRule extends AbstractP4cJavaRule {
         }
         String canonical = JavaAstUtils.canonicalName(JavaAstUtils.typeOf(JavaAstUtils.getQualifier(node)));
         boolean apache = APACHE_BEAN_UTILS.equals(canonical)
-            || (JavaAstUtils.getQualifier(node) != null
+                || (JavaAstUtils.getQualifier(node) != null
                 && "BeanUtils".equals(JavaAstUtils.getQualifier(node).getText().toString())
                 && node.getRoot().children(ASTImportDeclaration.class)
-                    .any(i -> APACHE_BEAN_UTILS.equals(i.getImportedName())));
+                .any(i -> APACHE_BEAN_UTILS.equals(i.getImportedName())));
         if (apache) {
             report(data, node, "java.other.AvoidApacheBeanUtilsCopyRule.rule.msg");
         }

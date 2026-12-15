@@ -2,14 +2,7 @@ package com.gacfox.p4c.pmd.rule.oop;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
-import net.sourceforge.pmd.lang.java.ast.ASTAssignmentExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTInfixExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTLoopStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTStringLiteral;
-import net.sourceforge.pmd.lang.java.ast.ASTVariableId;
-import net.sourceforge.pmd.lang.java.ast.AssignmentOp;
-import net.sourceforge.pmd.lang.java.ast.BinaryOp;
+import net.sourceforge.pmd.lang.java.ast.*;
 
 /**
  * Inside a loop, string concatenation against a variable declared outside the loop
@@ -50,7 +43,7 @@ public class StringConcatRule extends AbstractP4cJavaRule {
 
     private boolean containsVariable(ASTExpression expr, ASTVariableId target) {
         return JavaAstUtils.descendantsAndSelf(expr, net.sourceforge.pmd.lang.java.ast.ASTAssignableExpr.ASTNamedReferenceExpr.class)
-            .any(n -> JavaAstUtils.isSameVariable(n, target));
+                .any(n -> JavaAstUtils.isSameVariable(n, target));
     }
 
     private boolean containsStringLiteral(ASTExpression expr) {

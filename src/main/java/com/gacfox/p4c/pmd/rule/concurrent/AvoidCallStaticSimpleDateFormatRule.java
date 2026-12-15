@@ -2,20 +2,12 @@ package com.gacfox.p4c.pmd.rule.concurrent;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.text.SimpleDateFormat;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.Stack;
-import net.sourceforge.pmd.lang.java.ast.ASTBlock;
-import net.sourceforge.pmd.lang.java.ast.ASTExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTFieldDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTSynchronizedStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTVariableDeclarator;
-import net.sourceforge.pmd.lang.java.ast.ASTVariableId;
-import net.sourceforge.pmd.lang.java.ast.JModifier;
 
 /**
  * SimpleDateFormat is not thread-safe; calls to .format() on static/shared instances
@@ -41,7 +33,7 @@ public class AvoidCallStaticSimpleDateFormatRule extends AbstractP4cJavaRule {
         Set<ASTVariableId> fields = new HashSet<>();
         for (ASTFieldDeclaration field : method.getEnclosingType().descendants(ASTFieldDeclaration.class).toList()) {
             if (field.hasModifiers(JModifier.STATIC)
-                && JavaAstUtils.isType(field.getTypeNode(), SimpleDateFormat.class)) {
+                    && JavaAstUtils.isType(field.getTypeNode(), SimpleDateFormat.class)) {
                 field.descendants(ASTVariableId.class).forEach(fields::add);
             }
         }
@@ -76,7 +68,7 @@ public class AvoidCallStaticSimpleDateFormatRule extends AbstractP4cJavaRule {
                     ASTVariableId target = JavaAstUtils.resolveVariable(JavaAstUtils.getQualifier(call));
                     if (target != null && formatters.contains(target)) {
                         report(data, call, "java.concurrent.AvoidCallStaticSimpleDateFormatRule.violation.msg",
-                            target.getName() + "." + call.getMethodName());
+                                target.getName() + "." + call.getMethodName());
                     }
                 }
             }

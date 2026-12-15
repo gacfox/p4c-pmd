@@ -21,7 +21,7 @@ public final class I18nResources {
 
     private static Locale resolveLocale() {
         String lang = System.getProperty("p4c.pmd.language",
-            System.getProperty("pmd.language", DEFAULT_LANGUAGE));
+                System.getProperty("pmd.language", DEFAULT_LANGUAGE));
         return "en".equalsIgnoreCase(lang) ? Locale.ENGLISH : Locale.SIMPLIFIED_CHINESE;
     }
 

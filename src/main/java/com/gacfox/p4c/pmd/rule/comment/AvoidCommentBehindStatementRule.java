@@ -1,15 +1,11 @@
 package com.gacfox.p4c.pmd.rule.comment;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit;
-import net.sourceforge.pmd.lang.java.ast.ASTEnumConstant;
-import net.sourceforge.pmd.lang.java.ast.ASTFieldDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTVariableDeclarator;
-import net.sourceforge.pmd.lang.java.ast.JavaComment;
 
 /**
  * Trailing comments on the same line after code are discouraged.
@@ -37,7 +33,7 @@ public class AvoidCommentBehindStatementRule extends AbstractP4cJavaRule {
                 }
             }
             if (last != null && last.getEndLine() == line
-                && last.getEndColumn() < comment.getReportLocation().getStartColumn()) {
+                    && last.getEndColumn() < comment.getReportLocation().getStartColumn()) {
                 report(data, last, "java.comment.AvoidCommentBehindStatementRule.violation.msg");
             }
         }

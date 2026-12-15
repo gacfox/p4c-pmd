@@ -54,7 +54,8 @@ public class Add{
     ]]>
     </code-fragment>
     <test-code>
-        <description>If the return type is primitive, return a value of wrapper class may cause NullPointerException</description>
+        <description>If the return type is primitive, return a value of wrapper class may cause NullPointerException
+        </description>
         <expected-problems>8</expected-problems>
         <expected-linenumbers>11,19,23,27,31,35,39,43</expected-linenumbers>
         <code-ref id="MethodReturnWrapperTypeRule"/>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <test-data xmlns="http://pmd.sourceforge.net/rule-tests"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
 
-	<code-fragment id="constants-uppercase-L"><![CDATA[
+    <code-fragment id="constants-uppercase-L"><![CDATA[
 	    public class Foo { 
 	        private final static  String notWarn = "666l";    
             private void processUpperEll(long aLong) {
@@ -11,15 +11,15 @@
              } 
         } 
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>constants with uppercase L.</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="constants-uppercase-L" />
-	</test-code>
+    <test-code>
+        <description>constants with uppercase L.</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="constants-uppercase-L"/>
+    </test-code>
 
-	<code-fragment id="constants-lowercase-l"><![CDATA[
+    <code-fragment id="constants-lowercase-l"><![CDATA[
   	  public class Foo { 
             private static final long IGNORE = 666l + 666L;   
             private static final Long notWarn = 666L;   
@@ -30,13 +30,13 @@
              } 
         } 
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>constants with lowercase l.</description>
-		<expected-problems>3</expected-problems>
-		<expected-linenumbers>2,5,6</expected-linenumbers>
-		<code-ref id="constants-lowercase-l" />
-	</test-code>
+    <test-code>
+        <description>constants with lowercase l.</description>
+        <expected-problems>3</expected-problems>
+        <expected-linenumbers>2,5,6</expected-linenumbers>
+        <code-ref id="constants-lowercase-l"/>
+    </test-code>
 
 </test-data>

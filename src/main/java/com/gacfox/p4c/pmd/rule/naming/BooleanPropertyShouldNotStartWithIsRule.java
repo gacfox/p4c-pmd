@@ -23,7 +23,7 @@ public class BooleanPropertyShouldNotStartWithIsRule extends AbstractP4cJavaRule
         if (type instanceof ASTClassDeclaration && !((ASTClassDeclaration) type).isInterface()) {
             String className = type.getSimpleName();
             if (className.endsWith("DO") || className.endsWith("DTO")
-                || className.endsWith("VO") || className.endsWith("DAO")) {
+                    || className.endsWith("VO") || className.endsWith("DAO")) {
                 if (node.getName().startsWith("is")) {
                     report(data, node, "java.naming.BooleanPropertyShouldNotStartWithIsRule.violation.msg", node.getName());
                 }

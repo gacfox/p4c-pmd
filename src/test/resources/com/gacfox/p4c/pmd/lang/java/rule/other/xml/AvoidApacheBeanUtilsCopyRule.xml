@@ -3,7 +3,7 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
 
-	<code-fragment id="use-apache-beanutils-copy"><![CDATA[
+    <code-fragment id="use-apache-beanutils-copy"><![CDATA[
 import java.lang.reflect.InvocationTargetException;
 import org.apache.commons.beanutils.BeanUtils;
 public class AvoidApacheBeanUtilsCopyRule {
@@ -12,17 +12,17 @@ public class AvoidApacheBeanUtilsCopyRule {
     }
 }
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>Use Apache BeanUtils copy</description>
-		<expected-problems>1</expected-problems>
-		<expected-linenumbers>5</expected-linenumbers>
-		<code-ref id="use-apache-beanutils-copy" />
-	</test-code>
+    <test-code>
+        <description>Use Apache BeanUtils copy</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>5</expected-linenumbers>
+        <code-ref id="use-apache-beanutils-copy"/>
+    </test-code>
 
 
-	<code-fragment id="use-spring-beanutils-copy"><![CDATA[
+    <code-fragment id="use-spring-beanutils-copy"><![CDATA[
 import java.lang.reflect.InvocationTargetException;
 import org.springframework.beans.BeanUtils;
 public class MyTest {
@@ -31,11 +31,11 @@ public class MyTest {
     }
 }
     ]]>
-	</code-fragment>
-	<test-code>
-		<description>Use Spring BeanUtils copy</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="use-spring-beanutils-copy" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>Use Spring BeanUtils copy</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="use-spring-beanutils-copy"/>
+    </test-code>
 
 </test-data>

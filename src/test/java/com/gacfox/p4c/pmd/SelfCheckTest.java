@@ -1,14 +1,15 @@
 package com.gacfox.p4c.pmd;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.nio.file.Paths;
-import java.util.Arrays;
-import java.util.List;
 import net.sourceforge.pmd.PMDConfiguration;
 import net.sourceforge.pmd.PmdAnalysis;
 import net.sourceforge.pmd.reporting.Report;
 import org.junit.jupiter.api.Test;
+
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Dogfooding: loads all 10 P4C rulesets and analyzes this project's own source code.
@@ -22,10 +23,10 @@ class SelfCheckTest {
         config.setDefaultLanguageVersion(net.sourceforge.pmd.lang.java.JavaLanguageModule.getInstance().getDefaultVersion());
         config.setInputPathList(Arrays.asList(Paths.get("src/main/java")));
         List<String> rulesets = Arrays.asList(
-            "rulesets/java/p4c-comment.xml", "rulesets/java/p4c-concurrent.xml", "rulesets/java/p4c-constant.xml",
-            "rulesets/java/p4c-exception.xml", "rulesets/java/p4c-flowcontrol.xml", "rulesets/java/p4c-naming.xml",
-            "rulesets/java/p4c-oop.xml", "rulesets/java/p4c-orm.xml", "rulesets/java/p4c-other.xml",
-            "rulesets/java/p4c-set.xml"
+                "rulesets/java/p4c-comment.xml", "rulesets/java/p4c-concurrent.xml", "rulesets/java/p4c-constant.xml",
+                "rulesets/java/p4c-exception.xml", "rulesets/java/p4c-flowcontrol.xml", "rulesets/java/p4c-naming.xml",
+                "rulesets/java/p4c-oop.xml", "rulesets/java/p4c-orm.xml", "rulesets/java/p4c-other.xml",
+                "rulesets/java/p4c-set.xml"
         );
         config.setRuleSets(rulesets);
         try (PmdAnalysis analysis = PmdAnalysis.create(config)) {
@@ -42,9 +43,9 @@ class SelfCheckTest {
             }
             assertTrue(report.getProcessingErrors().isEmpty(), "Analysis errors:\n" + errors);
             assertTrue(report.getConfigurationErrors().isEmpty(),
-                "Configuration errors: " + report.getConfigurationErrors());
+                    "Configuration errors: " + report.getConfigurationErrors());
             System.out.println("[P4C Self-Check] Analyzed own sources, violations reported: "
-                + report.getViolations().size());
+                    + report.getViolations().size());
         }
     }
 }

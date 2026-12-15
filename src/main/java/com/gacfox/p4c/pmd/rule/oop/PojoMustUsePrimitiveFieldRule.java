@@ -20,16 +20,16 @@ public class PojoMustUsePrimitiveFieldRule extends AbstractP4cJavaRule {
             return super.visit(node, data);
         }
         if (node.hasVisibility(net.sourceforge.pmd.lang.java.ast.ModifierOwner.Visibility.V_PUBLIC)
-            || node.hasModifiers(JModifier.STATIC) || node.hasModifiers(JModifier.TRANSIENT)) {
+                || node.hasModifiers(JModifier.STATIC) || node.hasModifiers(JModifier.TRANSIENT)) {
             return super.visit(node, data);
         }
         net.sourceforge.pmd.lang.java.types.JTypeMirror fieldType = JavaAstUtils.typeOf(node.getTypeNode());
         boolean isPrimitiveOrPrimitiveArray = JavaAstUtils.isPrimitive(node.getTypeNode())
-            || (fieldType instanceof net.sourceforge.pmd.lang.java.types.JArrayType
+                || (fieldType instanceof net.sourceforge.pmd.lang.java.types.JArrayType
                 && ((net.sourceforge.pmd.lang.java.types.JArrayType) fieldType).getComponentType().isPrimitive());
         if (isPrimitiveOrPrimitiveArray) {
             report(data, node.getTypeNode(), "java.oop.PojoMustUsePrimitiveFieldRule.violation.msg",
-                JavaAstUtils.variableNameOf(node));
+                    JavaAstUtils.variableNameOf(node));
         }
         return super.visit(node, data);
     }

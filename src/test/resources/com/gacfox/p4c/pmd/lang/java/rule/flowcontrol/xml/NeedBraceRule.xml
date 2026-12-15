@@ -20,7 +20,7 @@
         <code-ref id="if-no-brace"/>
     </test-code>
 
-	<!-- ====================================================================== -->
+    <!-- ====================================================================== -->
 
     <code-fragment id="else-no-brace">
         <![CDATA[
@@ -52,10 +52,10 @@
         <code-ref id="else-no-brace"/>
     </test-code>
 
-	<!-- ====================================================================== -->
+    <!-- ====================================================================== -->
 
-	<code-fragment id="else-line-no">
-		<![CDATA[
+    <code-fragment id="else-line-no">
+        <![CDATA[
 	public class Example {
 	    public void fn() {
 	    	int a;
@@ -71,12 +71,12 @@
 	    }
 	}
 		]]>
-	</code-fragment>
-	<test-code>
-		<description>figure out else line no</description>
-		<expected-problems>1</expected-problems>
-		<!-- else statement line number is not available in AST, so add violation in following statement -->
-		<expected-linenumbers>12</expected-linenumbers>
-		<code-ref id="else-line-no"/>
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>figure out else line no</description>
+        <expected-problems>1</expected-problems>
+        <!-- else statement line number is not available in AST, so add violation in following statement -->
+        <expected-linenumbers>12</expected-linenumbers>
+        <code-ref id="else-line-no"/>
+    </test-code>
 </test-data>

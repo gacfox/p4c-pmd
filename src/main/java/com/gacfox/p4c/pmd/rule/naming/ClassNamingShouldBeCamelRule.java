@@ -2,10 +2,11 @@ package com.gacfox.p4c.pmd.rule.naming;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.util.NameLists;
-import java.util.List;
-import java.util.regex.Pattern;
 import net.sourceforge.pmd.lang.java.ast.ASTClassDeclaration;
 import net.sourceforge.pmd.lang.java.ast.ASTRecordDeclaration;
+
+import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Class names should be UpperCamelCase, allowing domain suffixes like DO/BO/DTO/VO/DAO.
@@ -13,9 +14,9 @@ import net.sourceforge.pmd.lang.java.ast.ASTRecordDeclaration;
 public class ClassNamingShouldBeCamelRule extends AbstractP4cJavaRule {
 
     private static final Pattern PATTERN =
-        Pattern.compile("^I?([A-Z][a-z0-9]+)+(([A-Z])|(DO|DTO|VO|DAO|BO|DAOImpl|YunOS|AO|PO))?$");
+            Pattern.compile("^I?([A-Z][a-z0-9]+)+(([A-Z])|(DO|DTO|VO|DAO|BO|DAOImpl|YunOS|AO|PO))?$");
     private static final List<String> WHITE_LIST =
-        NameLists.getList("ClassNamingShouldBeCamelRule_CLASS_NAMING_WHITE_LIST");
+            NameLists.getList("ClassNamingShouldBeCamelRule_CLASS_NAMING_WHITE_LIST");
 
     @Override
     public Object visit(ASTClassDeclaration node, Object data) {

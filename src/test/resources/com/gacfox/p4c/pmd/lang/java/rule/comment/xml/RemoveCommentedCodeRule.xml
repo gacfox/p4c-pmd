@@ -29,7 +29,7 @@ public class Test {
         <description>Commented Code</description>
         <expected-problems>4</expected-problems>
         <expected-linenumbers>1,3,5,11</expected-linenumbers>
-        <code-ref id="commented-code" />
+        <code-ref id="commented-code"/>
     </test-code>
 
 
@@ -60,7 +60,7 @@ public class Test {
     <test-code>
         <description>Commented code with three slashes</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="commented-code-with-three-slashes" />
+        <code-ref id="commented-code-with-three-slashes"/>
     </test-code>
 
 
@@ -84,7 +84,7 @@ public class Test {
         <description>Commented code with anonymous class</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>4</expected-linenumbers>
-        <code-ref id="commented-code-with-anonymous-class" />
+        <code-ref id="commented-code-with-anonymous-class"/>
     </test-code>
 
     <code-fragment id="example-in-javadoc"><![CDATA[
@@ -103,7 +103,7 @@ public class Test {
     <test-code>
         <description>Example in javadoc</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="example-in-javadoc" />
+        <code-ref id="example-in-javadoc"/>
     </test-code>
 
     <code-fragment id="code-without-pre-tag"><![CDATA[
@@ -119,7 +119,7 @@ public class Test {
         <description>Code without pre tag</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>1</expected-linenumbers>
-        <code-ref id="code-without-pre-tag" />
+        <code-ref id="code-without-pre-tag"/>
     </test-code>
 
     <code-fragment id="code-in-pre-tag"><![CDATA[
@@ -136,7 +136,7 @@ public class Test {
     <test-code>
         <description>Code in pre tag</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="code-in-pre-tag" />
+        <code-ref id="code-in-pre-tag"/>
     </test-code>
 
 </test-data>

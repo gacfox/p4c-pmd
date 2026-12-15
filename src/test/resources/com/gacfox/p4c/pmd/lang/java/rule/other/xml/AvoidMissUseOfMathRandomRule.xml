@@ -20,7 +20,7 @@ public class Test {
         <description>Miss use of Math.random</description>
         <expected-problems>2</expected-problems>
         <expected-linenumbers>3,6</expected-linenumbers>
-        <code-ref id="miss-use-of-math-random" />
+        <code-ref id="miss-use-of-math-random"/>
     </test-code>
 
 
@@ -40,7 +40,7 @@ public class Test {
     <test-code>
         <description>Normal use of Math.random</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="normal-use-of-math-random" />
+        <code-ref id="normal-use-of-math-random"/>
     </test-code>
 
 </test-data>

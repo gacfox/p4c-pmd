@@ -2,12 +2,7 @@ package com.gacfox.p4c.pmd.rule.flowcontrol;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
-import net.sourceforge.pmd.lang.java.ast.ASTExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTInfixExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTPatternExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTUnaryExpression;
-import net.sourceforge.pmd.lang.java.ast.BinaryOp;
-import net.sourceforge.pmd.lang.java.ast.UnaryOp;
+import net.sourceforge.pmd.lang.java.ast.*;
 
 /**
  * Avoid negating relational or equality expressions where a positive form exists.
@@ -44,10 +39,10 @@ public class AvoidNegationOperatorRule extends AbstractP4cJavaRule {
 
     private boolean isInstanceOfCheck(ASTExpression expr) {
         if (expr instanceof ASTInfixExpression
-            && ((ASTInfixExpression) expr).getOperator() == BinaryOp.INSTANCEOF) {
+                && ((ASTInfixExpression) expr).getOperator() == BinaryOp.INSTANCEOF) {
             return true;
         }
         return expr instanceof ASTPatternExpression
-            || JavaAstUtils.descendantsAndSelf(expr, ASTPatternExpression.class).nonEmpty();
+                || JavaAstUtils.descendantsAndSelf(expr, ASTPatternExpression.class).nonEmpty();
     }
 }

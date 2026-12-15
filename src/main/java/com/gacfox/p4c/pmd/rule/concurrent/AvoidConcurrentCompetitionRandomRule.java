@@ -2,13 +2,10 @@ package com.gacfox.p4c.pmd.rule.concurrent;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.List;
 import java.util.Random;
-import net.sourceforge.pmd.lang.java.ast.ASTClassDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTFieldDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
-import net.sourceforge.pmd.lang.java.ast.ASTVariableId;
-import net.sourceforge.pmd.lang.java.ast.JModifier;
 
 /**
  * Avoid sharing Random instances across threads in Thread subclasses, and avoid Math.random() in Thread methods.
@@ -26,7 +23,7 @@ public class AvoidConcurrentCompetitionRandomRule extends AbstractP4cJavaRule {
                 continue;
             }
             if ("random".equals(call.getMethodName()) && JavaAstUtils.getQualifier(call) != null
-                && "Math".equals(JavaAstUtils.getQualifier(call).getText().toString())) {
+                    && "Math".equals(JavaAstUtils.getQualifier(call).getText().toString())) {
                 report(data, call, "java.concurrent.AvoidConcurrentCompetitionRandomRule.violation.msg.math.random");
             }
         }
@@ -37,9 +34,9 @@ public class AvoidConcurrentCompetitionRandomRule extends AbstractP4cJavaRule {
             for (ASTVariableId id : field.descendants(ASTVariableId.class).toList()) {
                 for (ASTMethodCall call : calls) {
                     if (JavaAstUtils.firstAncestor(call, ASTFieldDeclaration.class) == null
-                        && JavaAstUtils.isSameVariable(JavaAstUtils.getQualifier(call), id)) {
+                            && JavaAstUtils.isSameVariable(JavaAstUtils.getQualifier(call), id)) {
                         report(data, call, "java.concurrent.AvoidConcurrentCompetitionRandomRule.violation.msg.random",
-                            id.getName() + "." + call.getMethodName());
+                                id.getName() + "." + call.getMethodName());
                     }
                 }
             }

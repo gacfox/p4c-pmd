@@ -2,11 +2,12 @@ package com.gacfox.p4c.pmd.rule.other;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
-import java.text.SimpleDateFormat;
-import java.time.format.DateTimeFormatter;
 import net.sourceforge.pmd.lang.java.ast.ASTConstructorCall;
 import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
 import net.sourceforge.pmd.lang.java.ast.ASTStringLiteral;
+
+import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Date format patterns should use lowercase 'y' for year instead of week-based 'Y'.
@@ -16,7 +17,7 @@ public class UseRightCaseForDateFormatRule extends AbstractP4cJavaRule {
     @Override
     public Object visit(ASTConstructorCall node, Object data) {
         if ((JavaAstUtils.isType(node, SimpleDateFormat.class) || "SimpleDateFormat".equals(node.getTypeNode().getSimpleName()))
-            && node.getArguments().getNumChildren() >= 1 && node.getArguments().get(0) instanceof ASTStringLiteral) {
+                && node.getArguments().getNumChildren() >= 1 && node.getArguments().get(0) instanceof ASTStringLiteral) {
             checkPattern(node, (ASTStringLiteral) node.getArguments().get(0), data);
         }
         return super.visit(node, data);
@@ -25,9 +26,9 @@ public class UseRightCaseForDateFormatRule extends AbstractP4cJavaRule {
     @Override
     public Object visit(ASTMethodCall node, Object data) {
         if ("ofPattern".equals(node.getMethodName())
-            && (JavaAstUtils.isType(JavaAstUtils.getQualifier(node), DateTimeFormatter.class)
+                && (JavaAstUtils.isType(JavaAstUtils.getQualifier(node), DateTimeFormatter.class)
                 || "DateTimeFormatter".equals(String.valueOf(JavaAstUtils.getQualifier(node))))
-            && node.getArguments().getNumChildren() >= 1 && node.getArguments().get(0) instanceof ASTStringLiteral) {
+                && node.getArguments().getNumChildren() >= 1 && node.getArguments().get(0) instanceof ASTStringLiteral) {
             checkPattern(node, (ASTStringLiteral) node.getArguments().get(0), data);
         }
         return super.visit(node, data);

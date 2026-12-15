@@ -18,7 +18,7 @@
         <description>array should be array[]</description>
         <expected-problems>2</expected-problems>
         <expected-linenumbers>2,6</expected-linenumbers>
-        <code-ref id="ArrayTypeStyleTest" />
+        <code-ref id="ArrayTypeStyleTest"/>
     </test-code>
 
     <code-fragment id="ArrayTypeStyleTest1">
@@ -34,7 +34,7 @@
     <test-code>
         <description>array should be array[]</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="ArrayTypeStyleTest1" />
+        <code-ref id="ArrayTypeStyleTest1"/>
     </test-code>
 
     <code-fragment id="ArrayTypeStyleTest2">
@@ -60,6 +60,6 @@
         <description>array should be array[]</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>6</expected-linenumbers>
-        <code-ref id="ArrayTypeStyleTest2" />
+        <code-ref id="ArrayTypeStyleTest2"/>
     </test-code>
 </test-data>

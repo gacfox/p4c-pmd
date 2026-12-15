@@ -36,7 +36,7 @@ public class MethodReturnWrapperTypeRule extends AbstractP4cJavaRule {
             String localTypeName = JavaAstUtils.canonicalName(JavaAstUtils.typeOf(localDecl.getTypeNode()));
             if (wrapperName.equals(localTypeName)) {
                 report(data, node, "java.exception.MethodReturnWrapperTypeRule.violation.msg",
-                    returnType.toString(), wrapperName.substring(wrapperName.lastIndexOf('.') + 1));
+                        returnType.toString(), wrapperName.substring(wrapperName.lastIndexOf('.') + 1));
             }
         }
         return super.visit(node, data);

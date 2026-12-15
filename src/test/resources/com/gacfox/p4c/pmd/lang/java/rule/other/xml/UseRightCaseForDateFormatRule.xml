@@ -3,7 +3,7 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
 
-	<code-fragment id="use-right-case-for-date-format"><![CDATA[
+    <code-fragment id="use-right-case-for-date-format"><![CDATA[
 		import java.text.SimpleDateFormat;
 		class DateFormatTest {
         public void test(){
@@ -21,13 +21,13 @@
         }
     }
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>Use right case to format date</description>
-		<expected-problems>5</expected-problems>
-		<expected-linenumbers>4,10,11,12,13</expected-linenumbers>
-		<code-ref id="use-right-case-for-date-format" />
-	</test-code>
+    <test-code>
+        <description>Use right case to format date</description>
+        <expected-problems>5</expected-problems>
+        <expected-linenumbers>4,10,11,12,13</expected-linenumbers>
+        <code-ref id="use-right-case-for-date-format"/>
+    </test-code>
 
 </test-data>

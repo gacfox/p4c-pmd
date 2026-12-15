@@ -1,8 +1,9 @@
 package com.gacfox.p4c.pmd.rule.naming;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
-import java.util.regex.Pattern;
 import net.sourceforge.pmd.lang.java.ast.ASTPackageDeclaration;
+
+import java.util.regex.Pattern;
 
 /**
  * Package names must be lowercase words separated by dots.

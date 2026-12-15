@@ -29,7 +29,7 @@
         <description>switch statement in outer class has no default block</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>4</expected-linenumbers>
-        <code-ref id="switch-no-default-1" />
+        <code-ref id="switch-no-default-1"/>
     </test-code>
 
     <!-- ====================================================================== -->
@@ -61,7 +61,7 @@
         <description>nested switch has no default block</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>9</expected-linenumbers>
-        <code-ref id="switch-no-default-2" />
+        <code-ref id="switch-no-default-2"/>
     </test-code>
 
     <!-- ====================================================================== -->
@@ -92,7 +92,7 @@
         <description>case statement without break</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>4</expected-linenumbers>
-        <code-ref id="switch-case-no-break" />
+        <code-ref id="switch-case-no-break"/>
     </test-code>
 
     <!-- ====================================================================== -->
@@ -118,7 +118,7 @@
     <test-code>
         <description>default statement has no break</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="default-no-break" />
+        <code-ref id="default-no-break"/>
     </test-code>
 
     <!-- ====================================================================== -->
@@ -144,6 +144,6 @@
         <description>multiple continuous blank case</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>4</expected-linenumbers>
-        <code-ref id="multi-case-no-statement" />
+        <code-ref id="multi-case-no-statement"/>
     </test-code>
 </test-data>

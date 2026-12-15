@@ -2,14 +2,11 @@ package com.gacfox.p4c.pmd.rule.exception;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
-import net.sourceforge.pmd.lang.java.ast.ASTAnnotation;
-import net.sourceforge.pmd.lang.java.ast.ASTClassDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTMemberValuePair;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodDeclaration;
 
 /**
  * Methods/classes annotated with @Transactional should specify rollbackFor (or readOnly / NOT_SUPPORTED),
@@ -19,7 +16,7 @@ public class TransactionMustHaveRollbackRule extends AbstractP4cJavaRule {
 
     private static final String KEY_PREFIX = "java.exception.TransactionMustHaveRollbackRule.violation.msg";
     private static final Set<String> SAFE_ATTRIBUTES = new HashSet<>(Arrays.asList(
-        "rollbackFor", "rollbackForClassName", "noRollbackFor", "noRollbackForClassName", "readOnly", "propagation"
+            "rollbackFor", "rollbackForClassName", "noRollbackFor", "noRollbackForClassName", "readOnly", "propagation"
     ));
 
     @Override
@@ -38,7 +35,7 @@ public class TransactionMustHaveRollbackRule extends AbstractP4cJavaRule {
         ASTMethodDeclaration method = JavaAstUtils.firstAncestor(node, ASTMethodDeclaration.class);
         if (method != null && node.getParent().getParent() == method) {
             boolean manualRollback = method.getBody() != null
-                && method.getBody().descendants(ASTMethodCall.class).any(c -> "rollback".equals(c.getMethodName()));
+                    && method.getBody().descendants(ASTMethodCall.class).any(c -> "rollback".equals(c.getMethodName()));
             if (!manualRollback) {
                 report(data, method, KEY_PREFIX, method.getName());
             }
@@ -49,13 +46,13 @@ public class TransactionMustHaveRollbackRule extends AbstractP4cJavaRule {
     private boolean isTransactional(ASTAnnotation node) {
         String canonical = JavaAstUtils.canonicalName(JavaAstUtils.typeOf(node));
         if ("org.springframework.transaction.annotation.Transactional".equals(canonical)
-            || "jakarta.transaction.Transactional".equals(canonical)) {
+                || "jakarta.transaction.Transactional".equals(canonical)) {
             return true;
         }
         return "Transactional".equals(node.getSimpleName())
-            && node.getRoot().children(net.sourceforge.pmd.lang.java.ast.ASTImportDeclaration.class)
+                && node.getRoot().children(net.sourceforge.pmd.lang.java.ast.ASTImportDeclaration.class)
                 .any(i -> "org.springframework.transaction.annotation.Transactional".equals(i.getImportedName())
-                    || "org.springframework.transaction.annotation.*".equals(i.getImportedName()));
+                        || "org.springframework.transaction.annotation.*".equals(i.getImportedName()));
     }
 
     private boolean hasSafeAttribute(ASTAnnotation node) {

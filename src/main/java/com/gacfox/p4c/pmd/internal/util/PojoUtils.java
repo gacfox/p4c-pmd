@@ -1,7 +1,8 @@
 package com.gacfox.p4c.pmd.internal.util;
 
-import java.util.List;
 import net.sourceforge.pmd.lang.java.ast.ASTTypeDeclaration;
+
+import java.util.List;
 
 /**
  * Utilities for identifying Alibaba-style POJOs (DO / BO / DTO / VO / DAO).
@@ -9,7 +10,7 @@ import net.sourceforge.pmd.lang.java.ast.ASTTypeDeclaration;
 public final class PojoUtils {
 
     private static final List<String> POJO_SUFFIXES =
-        NameLists.getList("PojoMustOverrideToStringRule_POJO_SUFFIX_SET");
+            NameLists.getList("PojoMustOverrideToStringRule_POJO_SUFFIX_SET");
 
     private PojoUtils() {
     }

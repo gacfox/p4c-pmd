@@ -2,11 +2,7 @@ package com.gacfox.p4c.pmd.rule.other;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
-import net.sourceforge.pmd.lang.java.ast.ASTCastExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTInfixExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
-import net.sourceforge.pmd.lang.java.ast.ASTNumericLiteral;
-import net.sourceforge.pmd.lang.java.ast.BinaryOp;
+import net.sourceforge.pmd.lang.java.ast.*;
 import net.sourceforge.pmd.lang.java.types.JPrimitiveType;
 
 /**
@@ -24,8 +20,8 @@ public class AvoidMissUseOfMathRandomRule extends AbstractP4cJavaRule {
                 return false;
             }
             boolean hasRandom = JavaAstUtils.descendantsAndSelf(infix, ASTMethodCall.class).any(call ->
-                "random".equals(call.getMethodName()) && JavaAstUtils.getQualifier(call) != null
-                    && "Math".equals(JavaAstUtils.getQualifier(call).getText().toString()));
+                    "random".equals(call.getMethodName()) && JavaAstUtils.getQualifier(call) != null
+                            && "Math".equals(JavaAstUtils.getQualifier(call).getText().toString()));
             boolean hasNumber = JavaAstUtils.descendantsAndSelf(infix, ASTNumericLiteral.class).nonEmpty();
             return hasRandom && hasNumber;
         })) {

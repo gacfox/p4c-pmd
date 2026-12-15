@@ -1,13 +1,9 @@
 package com.gacfox.p4c.pmd.rule.comment;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.regex.Pattern;
-import net.sourceforge.pmd.lang.java.ast.ASTAnnotationTypeDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTClassDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTEnumDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTTypeDeclaration;
-import net.sourceforge.pmd.lang.java.ast.JavaComment;
-import net.sourceforge.pmd.lang.java.ast.JavadocComment;
 
 /**
  * Public top-level classes, enums and annotations must include an @author tag.

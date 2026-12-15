@@ -3,16 +3,9 @@ package com.gacfox.p4c.pmd.rule.constant;
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
 import com.gacfox.p4c.pmd.internal.util.NameLists;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.Set;
-import net.sourceforge.pmd.lang.java.ast.ASTBooleanLiteral;
-import net.sourceforge.pmd.lang.java.ast.ASTCharLiteral;
-import net.sourceforge.pmd.lang.java.ast.ASTForStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTIfStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTLiteral;
-import net.sourceforge.pmd.lang.java.ast.ASTNullLiteral;
-import net.sourceforge.pmd.lang.java.ast.ASTNumericLiteral;
-import net.sourceforge.pmd.lang.java.ast.ASTStringLiteral;
-import net.sourceforge.pmd.lang.java.ast.ASTWhileStatement;
 
 /**
  * Magic values, except for predefined constants, are forbidden in coding.
@@ -21,7 +14,7 @@ import net.sourceforge.pmd.lang.java.ast.ASTWhileStatement;
 public class UndefineMagicConstantRule extends AbstractP4cJavaRule {
 
     private static final Set<String> LITERAL_WHITE_LIST =
-        NameLists.getSet("UndefineMagicConstantRule_LITERAL_WHITE_LIST");
+            NameLists.getSet("UndefineMagicConstantRule_LITERAL_WHITE_LIST");
 
     @Override
     public Object visit(ASTBooleanLiteral node, Object data) {
@@ -51,7 +44,7 @@ public class UndefineMagicConstantRule extends AbstractP4cJavaRule {
     private Object checkLiteral(ASTLiteral node, Object data) {
         String image = node.getImage();
         if (image == null || node instanceof ASTBooleanLiteral || node instanceof ASTNullLiteral
-            || LITERAL_WHITE_LIST.contains(image)) {
+                || LITERAL_WHITE_LIST.contains(image)) {
             return visitNode(node, data);
         }
         if (isInCondition(node)) {
@@ -64,7 +57,7 @@ public class UndefineMagicConstantRule extends AbstractP4cJavaRule {
         ASTIfStatement ifStmt = JavaAstUtils.firstAncestor(literal, ASTIfStatement.class);
         if (ifStmt != null && literal.getBeginLine() == ifStmt.getBeginLine()) {
             return JavaAstUtils.firstAncestor(literal, ASTForStatement.class) == null
-                && JavaAstUtils.firstAncestor(literal, ASTWhileStatement.class) == null;
+                    && JavaAstUtils.firstAncestor(literal, ASTWhileStatement.class) == null;
         }
         ASTForStatement forStmt = JavaAstUtils.firstAncestor(literal, ASTForStatement.class);
         if (forStmt != null && literal.getBeginLine() == forStmt.getBeginLine()) {

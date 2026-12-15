@@ -1,7 +1,6 @@
 package com.gacfox.p4c.pmd.rule.oop;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
-import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
 import com.gacfox.p4c.pmd.internal.util.PojoUtils;
 import net.sourceforge.pmd.lang.java.ast.ASTFieldDeclaration;
 import net.sourceforge.pmd.lang.java.ast.ASTTypeDeclaration;
@@ -21,8 +20,8 @@ public class PojoNoDefaultValueRule extends AbstractP4cJavaRule {
             return super.visit(node, data);
         }
         if (node.hasVisibility(net.sourceforge.pmd.lang.java.ast.ModifierOwner.Visibility.V_PUBLIC)
-            || node.hasModifiers(JModifier.FINAL) || node.hasModifiers(JModifier.STATIC)
-            || node.hasModifiers(JModifier.VOLATILE)) {
+                || node.hasModifiers(JModifier.FINAL) || node.hasModifiers(JModifier.STATIC)
+                || node.hasModifiers(JModifier.VOLATILE)) {
             return super.visit(node, data);
         }
         for (ASTVariableDeclarator decl : node.children(ASTVariableDeclarator.class).toList()) {

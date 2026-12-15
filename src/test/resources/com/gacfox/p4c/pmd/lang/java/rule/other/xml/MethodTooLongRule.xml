@@ -93,7 +93,7 @@ public class MethodTooLongRule {
     <test-code>
         <description>Method equal to 80 lines</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="method-equal-to-80-lines" />
+        <code-ref id="method-equal-to-80-lines"/>
     </test-code>
 
 
@@ -188,7 +188,7 @@ public class MethodTooLongRule {
         <description>Method more than 80 lines</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>2</expected-linenumbers>
-        <code-ref id="method-more-than-80-lines" />
+        <code-ref id="method-more-than-80-lines"/>
     </test-code>
 
 
@@ -203,7 +203,7 @@ public class MethodTooLongRule {
     <test-code>
         <description>Method less than 80 lines</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="method-less-than-80-lines" />
+        <code-ref id="method-less-than-80-lines"/>
     </test-code>
 
     <code-fragment id="interface-method"><![CDATA[
@@ -215,7 +215,7 @@ interface printable{
     <test-code>
         <description>Interface method</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="interface-method" />
+        <code-ref id="interface-method"/>
     </test-code>
 
 
@@ -309,7 +309,7 @@ public class MethodTooLongRule {
         <description>Method signature multi lines</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>4</expected-linenumbers>
-        <code-ref id="method-signature-multi-lines" />
+        <code-ref id="method-signature-multi-lines"/>
     </test-code>
 
 
@@ -403,7 +403,7 @@ public class MethodTooLongRule {
         <description>Method signature with annotation multi lines</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>4</expected-linenumbers>
-        <code-ref id="method-signature-with-annotation-multi-lines" />
+        <code-ref id="method-signature-with-annotation-multi-lines"/>
     </test-code>
 
     <code-fragment id="method-equal-to-80-lines-with-formal-comment"><![CDATA[
@@ -502,7 +502,7 @@ public class MethodTooLongRule {
     <test-code>
         <description>Method equal to 80 lines with formal comment</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="method-equal-to-80-lines-with-formal-comment" />
+        <code-ref id="method-equal-to-80-lines-with-formal-comment"/>
     </test-code>
 
 
@@ -601,7 +601,7 @@ public class MethodTooLongRule {
     <test-code>
         <description>Method equal to 80 lines with multi-line comment</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="method-equal-to-80-lines-with-multi-line-comment" />
+        <code-ref id="method-equal-to-80-lines-with-multi-line-comment"/>
     </test-code>
 
     <code-fragment id="method-equal-to-80-lines-with-single-line-comment"><![CDATA[
@@ -697,7 +697,7 @@ public class MethodTooLongRule {
     <test-code>
         <description>Method equal to 80 lines with single-line comment</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="method-equal-to-80-lines-with-single-line-comment" />
+        <code-ref id="method-equal-to-80-lines-with-single-line-comment"/>
     </test-code>
 
     <code-fragment id="method-equal-to-80-lines-with-comment-after-expression"><![CDATA[
@@ -790,7 +790,7 @@ public class MethodTooLongRule {
     <test-code>
         <description>Method equal to 80 lines with comment after expression</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="method-equal-to-80-lines-with-comment-after-expression" />
+        <code-ref id="method-equal-to-80-lines-with-comment-after-expression"/>
     </test-code>
 
 </test-data>

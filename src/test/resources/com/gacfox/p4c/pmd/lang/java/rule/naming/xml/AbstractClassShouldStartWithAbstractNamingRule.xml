@@ -12,7 +12,7 @@ public abstract class abstractNameRuleTest {
         <description>abstract class name should start with Abstract or Base</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>1</expected-linenumbers>
-        <code-ref id="AbstractNamingRuleStartWithabstract" />
+        <code-ref id="AbstractNamingRuleStartWithabstract"/>
     </test-code>
 
     <code-fragment id="AbstractNamingRuleStartWithAbstract">
@@ -24,7 +24,7 @@ public abstract class AbstractNameRuleTest {
     <test-code>
         <description>abstract class name should start with Abstract or Base</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="AbstractNamingRuleStartWithAbstract" />
+        <code-ref id="AbstractNamingRuleStartWithAbstract"/>
     </test-code>
 
     <code-fragment id="AbstractNamingRuleStartWithBase">
@@ -36,7 +36,7 @@ public abstract class BaseAbstractNameRuleTest {
     <test-code>
         <description>abstract class name should start with Abstract or Base</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="AbstractNamingRuleStartWithBase" />
+        <code-ref id="AbstractNamingRuleStartWithBase"/>
     </test-code>
 
     <code-fragment id="AbstractNamingRuleStartWithbase">
@@ -49,6 +49,6 @@ public abstract class baseAbstractNameRuleTest {
         <description>abstract class name should start with Abstract or Base</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>1</expected-linenumbers>
-        <code-ref id="AbstractNamingRuleStartWithbase" />
+        <code-ref id="AbstractNamingRuleStartWithbase"/>
     </test-code>
 </test-data>

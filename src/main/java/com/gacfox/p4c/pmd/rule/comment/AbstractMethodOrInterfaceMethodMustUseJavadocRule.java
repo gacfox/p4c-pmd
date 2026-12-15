@@ -1,16 +1,9 @@
 package com.gacfox.p4c.pmd.rule.comment;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
-import com.gacfox.p4c.pmd.internal.ast.CommentUtils;
-import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.regex.Pattern;
-import net.sourceforge.pmd.lang.java.ast.ASTClassDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTClassType;
-import net.sourceforge.pmd.lang.java.ast.ASTFormalParameter;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit;
-import net.sourceforge.pmd.lang.java.ast.JModifier;
-import net.sourceforge.pmd.lang.java.ast.JavadocComment;
 
 /**
  * Abstract and interface methods must have Javadoc with description, @param, @return and @throws.
@@ -60,7 +53,7 @@ public class AbstractMethodOrInterfaceMethodMustUseJavadocRule extends AbstractP
         for (ASTFormalParameter param : method.getFormalParameters()) {
             String paramName = param.getVarId().getName();
             if (!Pattern.compile(".*@param\\s+" + Pattern.quote(paramName) + "(\\s|$).*", Pattern.DOTALL)
-                .matcher(content).matches()) {
+                    .matcher(content).matches()) {
                 report(data, method, KEY_PREFIX + ".parameter", method.getName(), paramName);
             }
         }
@@ -71,7 +64,7 @@ public class AbstractMethodOrInterfaceMethodMustUseJavadocRule extends AbstractP
             for (ASTClassType thrown : method.getThrowsList().children(ASTClassType.class).toList()) {
                 String exName = thrown.getSimpleName();
                 if (!Pattern.compile(".*@(throws|exception)\\s+" + Pattern.quote(exName) + "(\\s|$).*", Pattern.DOTALL)
-                    .matcher(content).matches()) {
+                        .matcher(content).matches()) {
                     report(data, method, KEY_PREFIX + ".exception", method.getName(), exName);
                 }
             }

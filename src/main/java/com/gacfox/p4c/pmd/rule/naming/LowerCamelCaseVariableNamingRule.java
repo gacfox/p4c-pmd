@@ -2,11 +2,12 @@ package com.gacfox.p4c.pmd.rule.naming;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
-import java.util.regex.Pattern;
 import net.sourceforge.pmd.lang.java.ast.ASTAnnotationTypeDeclaration;
 import net.sourceforge.pmd.lang.java.ast.ASTFieldDeclaration;
 import net.sourceforge.pmd.lang.java.ast.ASTMethodDeclaration;
 import net.sourceforge.pmd.lang.java.ast.ASTVariableId;
+
+import java.util.regex.Pattern;
 
 /**
  * Method, parameter, member and local variable names should be lowerCamelCase.
@@ -14,7 +15,7 @@ import net.sourceforge.pmd.lang.java.ast.ASTVariableId;
 public class LowerCamelCaseVariableNamingRule extends AbstractP4cJavaRule {
 
     private static final Pattern PATTERN = Pattern.compile(
-        "^[a-z][a-z0-9]*([A-Z][a-z0-9]+)*(DO|DTO|VO|DAO|BO|DOList|DTOList|VOList|DAOList|BOList|X|Y|Z|UDF|UDAF|[A-Z])?$");
+            "^[a-z][a-z0-9]*([A-Z][a-z0-9]+)*(DO|DTO|VO|DAO|BO|DOList|DTOList|VOList|DAOList|BOList|X|Y|Z|UDF|UDAF|[A-Z])?$");
 
     @Override
     public Object visit(ASTVariableId node, Object data) {
@@ -24,7 +25,7 @@ public class LowerCamelCaseVariableNamingRule extends AbstractP4cJavaRule {
         }
         ASTFieldDeclaration field = JavaAstUtils.firstAncestor(node, ASTFieldDeclaration.class);
         if (field != null && (field.hasModifiers(net.sourceforge.pmd.lang.java.ast.JModifier.FINAL)
-            || field.hasModifiers(net.sourceforge.pmd.lang.java.ast.JModifier.STATIC))) {
+                || field.hasModifiers(net.sourceforge.pmd.lang.java.ast.JModifier.STATIC))) {
             return super.visit(node, data);
         }
         checkName(node, node.getName(), "variable", data);

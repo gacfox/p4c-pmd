@@ -2,7 +2,7 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
     <code-fragment id="ConstantFieldNamingRule">
-    <![CDATA[
+        <![CDATA[
     public class ConstantFieldNameRuleTest {
     private  static final int MAX = 5;
     private  static final long serialVersionUID = 1L;
@@ -22,7 +22,7 @@
         <description>Constant name should be upper case</description>
         <expected-problems>2</expected-problems>
         <expected-linenumbers>7,9</expected-linenumbers>
-        <code-ref id="ConstantFieldNamingRule" />
+        <code-ref id="ConstantFieldNamingRule"/>
     </test-code>
 
     <code-fragment id="ConstantFieldNamingRule1">
@@ -42,6 +42,6 @@
     <test-code>
         <description>Constant name should be upper case</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="ConstantFieldNamingRule1" />
+        <code-ref id="ConstantFieldNamingRule1"/>
     </test-code>
 </test-data>

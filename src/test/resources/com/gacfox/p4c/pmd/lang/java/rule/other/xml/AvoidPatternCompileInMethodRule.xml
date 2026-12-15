@@ -3,23 +3,23 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
 
-	<code-fragment id="use-pattern-compile-as-static-field"><![CDATA[
+    <code-fragment id="use-pattern-compile-as-static-field"><![CDATA[
 import java.util.regex.Pattern;
 public class PatternCompile {
     // precompile regex
     private static Pattern NUMBER_PATTERN = Pattern.compile("[0-9]+");
 }
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>Use Pattern.compile as static field</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="use-pattern-compile-as-static-field" />
-	</test-code>
+    <test-code>
+        <description>Use Pattern.compile as static field</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="use-pattern-compile-as-static-field"/>
+    </test-code>
 
 
-	<code-fragment id="use-pattern-compile-in-method-string-literal"><![CDATA[
+    <code-fragment id="use-pattern-compile-in-method-string-literal"><![CDATA[
 import java.util.regex.Pattern;
 public class PatternCompile {
     public void getNumberPattern() {
@@ -28,16 +28,16 @@ public class PatternCompile {
     }
 }
     ]]>
-	</code-fragment>
-	<test-code>
-		<description>Use Pattern.compile in method string literal</description>
-		<expected-problems>1</expected-problems>
-		<expected-linenumbers>5</expected-linenumbers>
-		<code-ref id="use-pattern-compile-in-method-string-literal" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>Use Pattern.compile in method string literal</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>5</expected-linenumbers>
+        <code-ref id="use-pattern-compile-in-method-string-literal"/>
+    </test-code>
 
 
-	<code-fragment id="use-pattern-compile-in-method-not-literal"><![CDATA[
+    <code-fragment id="use-pattern-compile-in-method-not-literal"><![CDATA[
 import java.util.regex.Pattern;
 public class PatternCompile {
     public void getNumberPattern(String number) {
@@ -46,11 +46,11 @@ public class PatternCompile {
     }
 }
     ]]>
-	</code-fragment>
-	<test-code>
-		<description>Use Pattern.compile in method not literal</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="use-pattern-compile-in-method-not-literal" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>Use Pattern.compile in method not literal</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="use-pattern-compile-in-method-not-literal"/>
+    </test-code>
 
 </test-data>

@@ -110,7 +110,8 @@
     </entry>
 
 
-    <entry key="java.concurrent.AvoidCallStaticSimpleDateFormatRule.violation.msg">[%s()] may cause thread-safety issues.
+    <entry key="java.concurrent.AvoidCallStaticSimpleDateFormatRule.violation.msg">[%s()] may cause thread-safety
+        issues.
     </entry>
     <entry key="java.concurrent.AvoidCallStaticSimpleDateFormatRule.rule.msg">
         <![CDATA[SimpleDataFormat is unsafe, do not define it as a static variable. If have to, lock or DateUtils class must be used.]]>

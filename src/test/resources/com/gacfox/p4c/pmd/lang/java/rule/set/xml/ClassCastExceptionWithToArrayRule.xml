@@ -3,35 +3,35 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
 
-	<code-fragment id="sets-ClassCastExceptionWithToArray-ok"><![CDATA[
+    <code-fragment id="sets-ClassCastExceptionWithToArray-ok"><![CDATA[
 	    public class Foo {
             private void method(long aLong) {
               Integer[] b = (Integer [])c.toArray(new Integer[c.size()]);
              }
         }
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>sets-ClassCastExceptionWithToArray-ok.</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="sets-ClassCastExceptionWithToArray-ok" />
-	</test-code>
+    <test-code>
+        <description>sets-ClassCastExceptionWithToArray-ok.</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="sets-ClassCastExceptionWithToArray-ok"/>
+    </test-code>
 
-	<code-fragment id="sets-ClassCastExceptionWithToArray-warn"><![CDATA[
+    <code-fragment id="sets-ClassCastExceptionWithToArray-warn"><![CDATA[
   	  public class Foo {
             private void method(long aLong) {
               Integer[] a = (Integer [])c.toArray();
              }
         }
     ]]>
-	</code-fragment>
+    </code-fragment>
 
-	<test-code>
-		<description>sets-ClassCastExceptionWithToArray-warn.</description>
-		<expected-problems>1</expected-problems>
-		<expected-linenumbers>3</expected-linenumbers>
-		<code-ref id="sets-ClassCastExceptionWithToArray-warn" />
-	</test-code>
+    <test-code>
+        <description>sets-ClassCastExceptionWithToArray-warn.</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>3</expected-linenumbers>
+        <code-ref id="sets-ClassCastExceptionWithToArray-warn"/>
+    </test-code>
 
 </test-data>

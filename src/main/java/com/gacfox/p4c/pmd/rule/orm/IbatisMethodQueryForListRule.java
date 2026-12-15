@@ -2,11 +2,7 @@ package com.gacfox.p4c.pmd.rule.orm;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
-import net.sourceforge.pmd.lang.java.ast.ASTFieldDeclaration;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
-import net.sourceforge.pmd.lang.java.ast.ASTNumericLiteral;
-import net.sourceforge.pmd.lang.java.ast.ASTStringLiteral;
-import net.sourceforge.pmd.lang.java.ast.ASTVariableId;
+import net.sourceforge.pmd.lang.java.ast.*;
 
 /**
  * iBATIS SqlMapClient.queryForList(String, int, int) loads all rows into memory before sublisting.
@@ -19,13 +15,13 @@ public class IbatisMethodQueryForListRule extends AbstractP4cJavaRule {
             return super.visit(node, data);
         }
         if (!(node.getArguments().get(0) instanceof ASTStringLiteral)
-            || !(node.getArguments().get(1) instanceof ASTNumericLiteral)
-            || !(node.getArguments().get(2) instanceof ASTNumericLiteral)) {
+                || !(node.getArguments().get(1) instanceof ASTNumericLiteral)
+                || !(node.getArguments().get(2) instanceof ASTNumericLiteral)) {
             return super.visit(node, data);
         }
         ASTVariableId target = JavaAstUtils.resolveVariable(JavaAstUtils.getQualifier(node));
         if (target != null && target.isField()
-            && JavaAstUtils.firstAncestor(target, ASTFieldDeclaration.class) != null) {
+                && JavaAstUtils.firstAncestor(target, ASTFieldDeclaration.class) != null) {
             String fieldType = target.getTypeNode().getText().toString();
             if ("SqlMapClient".equals(fieldType) || "com.ibatis.sqlmap.client.SqlMapClient".equals(fieldType)) {
                 report(data, node, "java.naming.IbatisMethodQueryForListRule.violation.msg");

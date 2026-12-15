@@ -2,13 +2,9 @@ package com.gacfox.p4c.pmd.rule.concurrent;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
 import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.concurrent.ThreadFactory;
-import net.sourceforge.pmd.lang.java.ast.ASTConstructorCall;
-import net.sourceforge.pmd.lang.java.ast.ASTInitializer;
-import net.sourceforge.pmd.lang.java.ast.ASTLambdaExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodDeclaration;
-import net.sourceforge.pmd.lang.java.ast.JModifier;
 
 /**
  * Threads should be provided by thread pools rather than created explicitly via new Thread().
@@ -39,7 +35,7 @@ public class AvoidManuallyCreateThreadRule extends AbstractP4cJavaRule {
         }
         for (ASTMethodCall call : node.ancestors(ASTMethodCall.class).toList()) {
             if ("addShutdownHook".equals(call.getMethodName())
-                && call.getText().toString().startsWith("Runtime.getRuntime()")) {
+                    && call.getText().toString().startsWith("Runtime.getRuntime()")) {
                 return true;
             }
         }
@@ -50,7 +46,7 @@ public class AvoidManuallyCreateThreadRule extends AbstractP4cJavaRule {
         // Inside an anonymous ThreadFactory.newThread() implementation
         for (ASTMethodDeclaration m : node.ancestors(ASTMethodDeclaration.class).toList()) {
             if ("newThread".equals(m.getName()) && m.getArity() == 1
-                && JavaAstUtils.isType(m.getFormalParameters().get(0).getTypeNode(), Runnable.class)) {
+                    && JavaAstUtils.isType(m.getFormalParameters().get(0).getTypeNode(), Runnable.class)) {
                 return true;
             }
         }
@@ -59,8 +55,8 @@ public class AvoidManuallyCreateThreadRule extends AbstractP4cJavaRule {
 
     private boolean isThreadFactoryMethod(ASTMethodDeclaration method) {
         if ("newThread".equals(method.getName()) && method.getArity() == 1
-            && JavaAstUtils.isType(method.getResultTypeNode(), Thread.class)
-            && JavaAstUtils.isType(method.getFormalParameters().get(0).getTypeNode(), Runnable.class)) {
+                && JavaAstUtils.isType(method.getResultTypeNode(), Thread.class)
+                && JavaAstUtils.isType(method.getFormalParameters().get(0).getTypeNode(), Runnable.class)) {
             return true;
         }
         net.sourceforge.pmd.lang.java.ast.ASTTypeDeclaration enclosing = method.getEnclosingType();

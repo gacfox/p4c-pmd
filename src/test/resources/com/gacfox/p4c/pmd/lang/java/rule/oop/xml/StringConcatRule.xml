@@ -2,8 +2,8 @@
 <test-data xmlns="http://pmd.sourceforge.net/rule-tests"
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://pmd.sourceforge.net/rule-tests https://pmd.sourceforge.io/rule-tests_1_0_0.xsd">
-	<code-fragment id="in-loop-user-plus">
-		<![CDATA[
+    <code-fragment id="in-loop-user-plus">
+        <![CDATA[
 	public class Example {
 		public void fn() {
 			String url = null;
@@ -25,17 +25,17 @@
 		}
 	}
 		]]>
-	</code-fragment>
-	<test-code>
-		<description>concatenate strings with "+" in loop</description>
-		<expected-problems>1</expected-problems>
-		<expected-linenumbers>5</expected-linenumbers>
-		<code-ref id="in-loop-user-plus" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>concatenate strings with "+" in loop</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>5</expected-linenumbers>
+        <code-ref id="in-loop-user-plus"/>
+    </test-code>
 
-	<!-- ====================================================================== -->
-	<code-fragment id="in-loop-user-sb">
-		<![CDATA[
+    <!-- ====================================================================== -->
+    <code-fragment id="in-loop-user-sb">
+        <![CDATA[
 	import java.util.List;
 	import java.util.ArrayList;
 
@@ -49,16 +49,16 @@
 		}
 	}
 		]]>
-	</code-fragment>
-	<test-code>
-		<description>concatenate strings with StringBuilder in loop</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="in-loop-user-sb" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>concatenate strings with StringBuilder in loop</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="in-loop-user-sb"/>
+    </test-code>
 
-	<!-- ====================================================================== -->
-	<code-fragment id="in-loop-not-assignment">
-		<![CDATA[
+    <!-- ====================================================================== -->
+    <code-fragment id="in-loop-not-assignment">
+        <![CDATA[
 	import java.util.List;
 	import java.util.ArrayList;
 	import org.slf4j.Logger;
@@ -75,16 +75,16 @@
 		}
 	}
 		]]>
-	</code-fragment>
-	<test-code>
-		<description>concatenate strings with "+" in non-assignment statement</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="in-loop-not-assignment" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>concatenate strings with "+" in non-assignment statement</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="in-loop-not-assignment"/>
+    </test-code>
 
-	<!-- ====================================================================== -->
-	<code-fragment id="assign-variable-out-of-loop">
-		<![CDATA[
+    <!-- ====================================================================== -->
+    <code-fragment id="assign-variable-out-of-loop">
+        <![CDATA[
 	import java.util.List;
 	import java.util.ArrayList;
 
@@ -98,17 +98,17 @@
 		}
 	}
 		]]>
-	</code-fragment>
-	<test-code>
-		<description>concatenate strings with "+" in loop, assigned value presents at right side of = </description>
-		<expected-problems>1</expected-problems>
-		<expected-linenumbers>9</expected-linenumbers>
-		<code-ref id="assign-variable-out-of-loop" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>concatenate strings with "+" in loop, assigned value presents at right side of =</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>9</expected-linenumbers>
+        <code-ref id="assign-variable-out-of-loop"/>
+    </test-code>
 
-	<!-- ====================================================================== -->
-	<code-fragment id="assign-variable-in-loop">
-		<![CDATA[
+    <!-- ====================================================================== -->
+    <code-fragment id="assign-variable-in-loop">
+        <![CDATA[
 	import java.util.List;
 	import java.util.ArrayList;
 
@@ -122,16 +122,16 @@
 		}
 	}
 		]]>
-	</code-fragment>
-	<test-code>
-		<description>concatenate strings with "+", assigned value defined in loop</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="assign-variable-in-loop" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>concatenate strings with "+", assigned value defined in loop</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="assign-variable-in-loop"/>
+    </test-code>
 
-	<!-- ====================================================================== -->
-	<code-fragment id="nested-loop">
-		<![CDATA[
+    <!-- ====================================================================== -->
+    <code-fragment id="nested-loop">
+        <![CDATA[
 	import java.util.HashMap;
 	import java.util.Map;
 
@@ -170,11 +170,11 @@
 		}
 	}
 		]]>
-	</code-fragment>
-	<test-code>
-		<description>concatenate strings with "+" in nested loop</description>
-		<expected-problems>0</expected-problems>
-		<code-ref id="nested-loop" />
-	</test-code>
+    </code-fragment>
+    <test-code>
+        <description>concatenate strings with "+" in nested loop</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="nested-loop"/>
+    </test-code>
 
 </test-data>

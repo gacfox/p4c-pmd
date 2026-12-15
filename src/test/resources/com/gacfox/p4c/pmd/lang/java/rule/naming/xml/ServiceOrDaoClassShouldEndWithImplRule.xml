@@ -20,9 +20,8 @@ public class ServiceNameRuleTest implements TestDAO{
         <description>Service Class Name should be end with Impl</description>
         <expected-problems>2</expected-problems>
         <expected-linenumbers>1,2</expected-linenumbers>
-        <code-ref id="ServiceClassNamingRule" />
+        <code-ref id="ServiceClassNamingRule"/>
     </test-code>
-
 
 
     <code-fragment id="ServiceClassNamingRule1">
@@ -35,7 +34,7 @@ public class ServiceNameRuleTestImpl implements TestDAO{
     <test-code>
         <description>Service Class Name should be end with Impl</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="ServiceClassNamingRule1" />
+        <code-ref id="ServiceClassNamingRule1"/>
     </test-code>
 
     <code-fragment id="ServiceClassNamingRule2">
@@ -48,7 +47,7 @@ public abstract class ServiceNameRuleTest implements TestDAO{
     <test-code>
         <description>Service Class Name should be end with Impl</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="ServiceClassNamingRule2" />
+        <code-ref id="ServiceClassNamingRule2"/>
     </test-code>
 
 

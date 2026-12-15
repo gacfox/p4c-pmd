@@ -18,7 +18,7 @@
         <description>issuccess should not contain is</description>
         <expected-problems>2</expected-problems>
         <expected-linenumbers>2,3</expected-linenumbers>
-        <code-ref id="boolean-property-in-POJO-class" />
+        <code-ref id="boolean-property-in-POJO-class"/>
     </test-code>
 
 
@@ -35,7 +35,7 @@
     <test-code>
         <description>issuccess should not contain is</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="boolean-property-in-POJO-class1" />
+        <code-ref id="boolean-property-in-POJO-class1"/>
     </test-code>
 
     <code-fragment id="boolean-property-in-POJO-class2">
@@ -48,6 +48,6 @@ public class ProcessBuilder {
     <test-code>
         <description>issuccess should not contain is</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="boolean-property-in-POJO-class2" />
+        <code-ref id="boolean-property-in-POJO-class2"/>
     </test-code>
 </test-data>

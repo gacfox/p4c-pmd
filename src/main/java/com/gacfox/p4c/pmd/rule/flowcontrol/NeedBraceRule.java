@@ -1,13 +1,7 @@
 package com.gacfox.p4c.pmd.rule.flowcontrol;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
-import net.sourceforge.pmd.lang.java.ast.ASTBlock;
-import net.sourceforge.pmd.lang.java.ast.ASTDoStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTForStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTForeachStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTIfStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTStatement;
-import net.sourceforge.pmd.lang.java.ast.ASTWhileStatement;
+import net.sourceforge.pmd.lang.java.ast.*;
 
 /**
  * Braces are required for if/else/for/foreach/while/do statements.

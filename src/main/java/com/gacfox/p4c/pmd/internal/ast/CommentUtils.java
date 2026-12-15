@@ -1,14 +1,9 @@
 package com.gacfox.p4c.pmd.internal.ast;
 
+import net.sourceforge.pmd.lang.java.ast.*;
+
 import java.util.Comparator;
 import java.util.List;
-import net.sourceforge.pmd.lang.java.ast.ASTAnnotation;
-import net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit;
-import net.sourceforge.pmd.lang.java.ast.ASTTypeBody;
-import net.sourceforge.pmd.lang.java.ast.Annotatable;
-import net.sourceforge.pmd.lang.java.ast.JavaComment;
-import net.sourceforge.pmd.lang.java.ast.JavaNode;
-import net.sourceforge.pmd.lang.java.ast.JavadocComment;
 
 /**
  * Helpers for locating leading comments on Java declarations.
@@ -63,7 +58,7 @@ public final class CommentUtils {
         int line = comment.getReportLocation().getStartLine();
         int col = comment.getReportLocation().getStartColumn();
         return unit.descendantsOrSelf().any(n ->
-            n.getEndLine() == line && n.getEndColumn() < col);
+                n.getEndLine() == line && n.getEndColumn() < col);
     }
 
     public static boolean isInsideTypeBody(JavaNode node) {

@@ -11,7 +11,7 @@ public class EndWithExceptionRuleTest extends Exception {
         <description>Exception class name should end with Exception</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>1</expected-linenumbers>
-        <code-ref id="ExceptionNamingRuleTest1" />
+        <code-ref id="ExceptionNamingRuleTest1"/>
     </test-code>
 
     <code-fragment id="ExceptionNamingRuleTest2">
@@ -23,7 +23,7 @@ public class RuleException extends Exception {
     <test-code>
         <description>Exception class name should end with Exception</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="ExceptionNamingRuleTest2" />
+        <code-ref id="ExceptionNamingRuleTest2"/>
     </test-code>
 
 </test-data>

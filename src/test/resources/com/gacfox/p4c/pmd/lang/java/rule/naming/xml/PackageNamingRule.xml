@@ -14,7 +14,7 @@
         <description>Package Name should be lowercase</description>
         <expected-problems>1</expected-problems>
         <expected-linenumbers>2</expected-linenumbers>
-        <code-ref id="PackageNamingRule" />
+        <code-ref id="PackageNamingRule"/>
     </test-code>
 
 
@@ -29,9 +29,8 @@
     <test-code>
         <description>Package Name should be lowercase</description>
         <expected-problems>0</expected-problems>
-        <code-ref id="PackageNamingRule1" />
+        <code-ref id="PackageNamingRule1"/>
     </test-code>
-
 
 
 </test-data>

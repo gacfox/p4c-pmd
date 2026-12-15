@@ -10,7 +10,7 @@ import java.text.SimpleDateFormat;
  */
 public class UseRightCaseForDateFormatRuleExam {
 
-    private static final String PATTERN= "yyyyMMdd";
+    private static final String PATTERN = "yyyyMMdd";
 
     public void exam1() {
         SimpleDateFormat format = new SimpleDateFormat("YYYYMMDD"); //vio
@@ -54,7 +54,7 @@ public class UseRightCaseForDateFormatRuleExam {
         format = new SimpleDateFormat(formatStr);//can not checked
     }
 
-    public  void exam3(){
+    public void exam3() {
     }
 
 

@@ -1,7 +1,5 @@
 package com.gacfox.p4c.pmd.internal.util;
 
-import java.util.Arrays;
-import java.util.List;
 import net.sourceforge.pmd.lang.java.ast.ASTAnnotation;
 import net.sourceforge.pmd.lang.java.ast.ASTCompilationUnit;
 import net.sourceforge.pmd.lang.java.ast.ASTImportDeclaration;
@@ -9,15 +7,18 @@ import net.sourceforge.pmd.lang.java.ast.ASTTypeDeclaration;
 import net.sourceforge.pmd.lang.java.symbols.JClassSymbol;
 import net.sourceforge.pmd.lang.java.types.JTypeMirror;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * Detects generated source files (e.g. MapStruct, Lombok, Dagger, JAXB).
  */
 public final class GeneratedCodeUtils {
 
     private static final List<String> GENERATED_ANNOTATIONS = Arrays.asList(
-        "javax.annotation.Generated",
-        "javax.annotation.processing.Generated",
-        "lombok.Generated"
+            "javax.annotation.Generated",
+            "javax.annotation.processing.Generated",
+            "lombok.Generated"
     );
 
     private GeneratedCodeUtils() {
@@ -66,7 +67,7 @@ public final class GeneratedCodeUtils {
         for (ASTImportDeclaration importDecl : unit.children(ASTImportDeclaration.class).toList()) {
             String name = importDecl.getImportedName();
             if (GENERATED_ANNOTATIONS.contains(name) || "javax.annotation.processing.*".equals(name)
-                || "javax.annotation.*".equals(name) || "lombok.*".equals(name)) {
+                    || "javax.annotation.*".equals(name) || "lombok.*".equals(name)) {
                 return true;
             }
         }

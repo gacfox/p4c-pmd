@@ -1,13 +1,13 @@
 package com.gacfox.p4c.pmd.rule.naming;
 
 import com.gacfox.p4c.pmd.api.AbstractP4cJavaRule;
-import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
 import com.gacfox.p4c.pmd.internal.util.NameLists;
-import java.util.Set;
 import net.sourceforge.pmd.lang.java.ast.ASTFieldDeclaration;
 import net.sourceforge.pmd.lang.java.ast.ASTType;
 import net.sourceforge.pmd.lang.java.ast.ASTVariableId;
 import net.sourceforge.pmd.lang.java.ast.JModifier;
+
+import java.util.Set;
 
 /**
  * Static final constants (excluding Log/Logger and whitelisted names) must be UPPER_CASE.
@@ -24,8 +24,8 @@ public class ConstantFieldShouldBeUpperCaseRule extends AbstractP4cJavaRule {
         }
         ASTType typeNode = node.getTypeNode();
         String typeName = typeNode instanceof net.sourceforge.pmd.lang.java.ast.ASTClassType
-            ? ((net.sourceforge.pmd.lang.java.ast.ASTClassType) typeNode).getSimpleName()
-            : null;
+                ? ((net.sourceforge.pmd.lang.java.ast.ASTClassType) typeNode).getSimpleName()
+                : null;
         if (typeName != null && LOG_TYPES.contains(typeName)) {
             return super.visit(node, data);
         }
