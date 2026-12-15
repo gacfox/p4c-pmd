@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<ruleset name="P4cJavaOthers" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>P4C Java Other Rules (PMD 7)</description>
+
+    <rule name="AvoidPatternCompileInMethodRule" language="java"
+          message="java.other.AvoidPatternCompileInMethodRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.other.AvoidPatternCompileInMethodRule">
+        <priority>1</priority>
+        <description>java.other.AvoidPatternCompileInMethodRule.rule.desc</description>
+    </rule>
+
+    <rule name="AvoidApacheBeanUtilsCopyRule" language="java"
+          message="java.other.AvoidApacheBeanUtilsCopyRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.other.AvoidApacheBeanUtilsCopyRule">
+        <priority>1</priority>
+        <description>java.other.AvoidApacheBeanUtilsCopyRule.rule.desc</description>
+    </rule>
+
+    <rule name="AvoidNewDateGetTimeRule" language="java"
+          message="java.other.AvoidNewDateGetTimeRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.other.AvoidNewDateGetTimeRule">
+        <priority>1</priority>
+        <description>java.other.AvoidNewDateGetTimeRule.rule.desc</description>
+    </rule>
+
+    <rule name="AvoidMissUseOfMathRandomRule" language="java"
+          message="java.other.AvoidMissUseOfMathRandomRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.other.AvoidMissUseOfMathRandomRule">
+        <priority>3</priority>
+        <description>java.other.AvoidMissUseOfMathRandomRule.rule.msg</description>
+    </rule>
+
+    <rule name="MethodTooLongRule" language="java"
+          message="java.other.MethodTooLongRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.other.MethodTooLongRule">
+        <priority>3</priority>
+        <description>java.other.MethodTooLongRule.rule.desc</description>
+    </rule>
+
+    <rule name="UseRightCaseForDateFormatRule" language="java"
+          message="java.other.UseRightCaseForDateFormatRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.other.UseRightCaseForDateFormatRule">
+        <priority>2</priority>
+        <description>java.other.UseRightCaseForDateFormatRule.rule.desc</description>
+    </rule>
+
+    <rule name="AvoidDoubleOrFloatEqualCompareRule" language="java"
+          message="java.other.AvoidDoubleOrFloatEqualCompareRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.other.AvoidDoubleOrFloatEqualCompareRule">
+        <priority>2</priority>
+        <description>java.other.AvoidDoubleOrFloatEqualCompareRule.rule.desc</description>
+    </rule>
+</ruleset>

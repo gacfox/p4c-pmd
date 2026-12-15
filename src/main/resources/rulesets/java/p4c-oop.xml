@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<ruleset name="P4cJavaOop" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>P4C Java OOP Rules (PMD 7)</description>
+
+    <rule name="EqualsAvoidNullRule" language="java"
+          message="java.oop.EqualsAvoidNullRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.oop.EqualsAvoidNullRule">
+        <priority>2</priority>
+        <description>java.oop.EqualsAvoidNullRule.rule.msg</description>
+    </rule>
+
+    <rule name="WrapperTypeEqualityRule" language="java"
+          message="java.oop.WrapperTypeEqualityRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.oop.WrapperTypeEqualityRule">
+        <priority>1</priority>
+        <description>java.oop.WrapperTypeEqualityRule.rule.desc</description>
+    </rule>
+
+    <rule name="PojoMustUsePrimitiveFieldRule" language="java"
+          message="java.oop.PojoMustUsePrimitiveFieldRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.oop.PojoMustUsePrimitiveFieldRule">
+        <priority>3</priority>
+        <description>java.oop.PojoMustUsePrimitiveFieldRule.rule.msg.desc</description>
+    </rule>
+
+    <rule name="PojoNoDefaultValueRule" language="java"
+          message="java.oop.PojoNoDefaultValueRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.oop.PojoNoDefaultValueRule">
+        <priority>3</priority>
+        <description>java.oop.PojoNoDefaultValueRule.rule.msg</description>
+    </rule>
+
+    <rule name="PojoMustOverrideToStringRule" language="java"
+          message="java.oop.PojoMustOverrideToStringRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.oop.PojoMustOverrideToStringRule">
+        <priority>3</priority>
+        <description>java.oop.PojoMustOverrideToStringRule.rule.desc</description>
+    </rule>
+
+    <rule name="StringConcatRule" language="java"
+          message="java.oop.StringConcatRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.oop.StringConcatRule">
+        <priority>3</priority>
+        <description>java.oop.StringConcatRule.rule.msg.desc</description>
+    </rule>
+
+    <rule name="BigDecimalAvoidDoubleConstructorRule" language="java"
+          message="java.oop.BigDecimalAvoidDoubleConstructorRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.oop.BigDecimalAvoidDoubleConstructorRule">
+        <priority>3</priority>
+        <description>java.oop.BigDecimalAvoidDoubleConstructorRule.rule.msg.desc</description>
+    </rule>
+</ruleset>

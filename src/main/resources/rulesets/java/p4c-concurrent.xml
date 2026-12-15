@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<ruleset name="P4cJavaConcurrent" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>P4C Java Concurrent Rules (PMD 7)</description>
+
+    <rule name="ThreadPoolCreationRule" language="java"
+          message="java.concurrent.ThreadPoolCreationRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.concurrent.ThreadPoolCreationRule">
+        <priority>1</priority>
+        <description>java.concurrent.ThreadPoolCreationRule.rule.desc</description>
+    </rule>
+
+    <rule name="AvoidUseTimerRule" language="java"
+          message="java.concurrent.AvoidUseTimerRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.concurrent.AvoidUseTimerRule">
+        <priority>1</priority>
+        <description>java.concurrent.AvoidUseTimerRule.rule.msg</description>
+    </rule>
+
+    <rule name="AvoidManuallyCreateThreadRule" language="java"
+          message="java.concurrent.AvoidManuallyCreateThreadRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.concurrent.AvoidManuallyCreateThreadRule">
+        <priority>2</priority>
+        <description>java.concurrent.AvoidManuallyCreateThreadRule.rule.desc</description>
+    </rule>
+
+    <rule name="ThreadShouldSetNameRule" language="java"
+          message="java.concurrent.ThreadShouldSetNameRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.concurrent.ThreadShouldSetNameRule">
+        <priority>2</priority>
+        <description>java.concurrent.ThreadShouldSetNameRule.rule.msg</description>
+    </rule>
+
+    <rule name="AvoidCallStaticSimpleDateFormatRule" language="java"
+          message="java.concurrent.AvoidCallStaticSimpleDateFormatRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.concurrent.AvoidCallStaticSimpleDateFormatRule">
+        <priority>2</priority>
+        <description>java.concurrent.AvoidCallStaticSimpleDateFormatRule.rule.desc</description>
+    </rule>
+
+    <rule name="ThreadLocalShouldRemoveRule" language="java"
+          message="java.concurrent.ThreadLocalShouldRemoveRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.concurrent.ThreadLocalShouldRemoveRule">
+        <priority>2</priority>
+        <description>java.concurrent.ThreadLocalShouldRemoveRule.rule.msg</description>
+    </rule>
+
+    <rule name="AvoidConcurrentCompetitionRandomRule" language="java"
+          message="java.concurrent.AvoidConcurrentCompetitionRandomRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.concurrent.AvoidConcurrentCompetitionRandomRule">
+        <priority>3</priority>
+        <description>java.concurrent.AvoidConcurrentCompetitionRandomRule.rule.msg</description>
+    </rule>
+
+    <rule name="CountDownShouldInFinallyRule" language="java"
+          message="java.concurrent.CountDownShouldInFinallyRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.concurrent.CountDownShouldInFinallyRule">
+        <priority>3</priority>
+        <description>java.concurrent.CountDownShouldInFinallyRule.rule.desc</description>
+    </rule>
+
+    <rule name="LockShouldWithTryFinallyRule" language="java"
+          message="java.concurrent.LockShouldWithTryFinallyRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.concurrent.LockShouldWithTryFinallyRule">
+        <priority>1</priority>
+        <description>java.concurrent.LockShouldWithTryFinallyRule.rule.desc</description>
+    </rule>
+</ruleset>

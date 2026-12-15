@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<ruleset name="P4cJavaOrm" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>P4C Java ORM Rules (PMD 7)</description>
+
+    <rule name="IbatisMethodQueryForListRule" language="java"
+          message="java.naming.IbatisMethodQueryForListRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.orm.IbatisMethodQueryForListRule">
+        <priority>3</priority>
+        <description>java.naming.IbatisMethodQueryForListRule.rule.msg</description>
+    </rule>
+</ruleset>

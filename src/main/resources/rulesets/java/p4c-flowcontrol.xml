@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<ruleset name="P4cJavaFlowControl" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>P4C Java Flow Control Rules (PMD 7)</description>
+
+    <rule name="SwitchStatementRule"
+          language="java"
+          message="java.flowcontrol.SwitchStatementRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.flowcontrol.SwitchStatementRule">
+        <priority>2</priority>
+        <description>java.flowcontrol.SwitchStatementRule.rule.msg</description>
+        <example><![CDATA[
+switch (x) {
+    case 1:
+        break;
+    default:
+        break;
+}
+        ]]></example>
+    </rule>
+
+    <rule name="NeedBraceRule"
+          language="java"
+          message="java.flowcontrol.NeedBraceRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.flowcontrol.NeedBraceRule">
+        <priority>1</priority>
+        <description>java.flowcontrol.NeedBraceRule.rule.msg</description>
+        <example><![CDATA[
+if (flag) {
+    doSomething();
+}
+        ]]></example>
+    </rule>
+
+    <rule name="AvoidComplexConditionRule"
+          language="java"
+          message="java.flowcontrol.AvoidComplexConditionRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.flowcontrol.AvoidComplexConditionRule">
+        <priority>3</priority>
+        <description>java.flowcontrol.AvoidComplexConditionRule.rule.desc</description>
+        <example><![CDATA[
+boolean existed = (file.open(fileName, "w") != null) && a && b;
+if (existed) {
+    // ...
+}
+        ]]></example>
+    </rule>
+
+    <rule name="AvoidNegationOperatorRule"
+          language="java"
+          message="java.flowcontrol.AvoidNegationOperatorRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.flowcontrol.AvoidNegationOperatorRule">
+        <priority>3</priority>
+        <description>java.flowcontrol.AvoidNegationOperatorRule.rule.desc</description>
+        <example><![CDATA[
+// Violation
+if (!(x >= 628)) { ... }
+// Correct
+if (x < 628) { ... }
+        ]]></example>
+    </rule>
+</ruleset>

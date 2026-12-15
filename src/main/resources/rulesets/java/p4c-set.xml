@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<ruleset name="P4cJavaSets" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>P4C Java Sets Rules (PMD 7)</description>
+
+    <rule name="ClassCastExceptionWithToArrayRule" language="java"
+          message="java.set.ClassCastExceptionWithToArrayRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.set.ClassCastExceptionWithToArrayRule">
+        <priority>2</priority>
+        <description>java.set.ClassCastExceptionWithToArrayRule.rule.msg</description>
+    </rule>
+
+    <rule name="UnsupportedExceptionWithModifyAsListRule" language="java"
+          message="java.set.UnsupportedExceptionWithModifyAsListRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.set.UnsupportedExceptionWithModifyAsListRule">
+        <priority>2</priority>
+        <description>java.set.UnsupportedExceptionWithModifyAsListRule.rule.msg</description>
+    </rule>
+
+    <rule name="ClassCastExceptionWithSubListToArrayListRule" language="java"
+          message="java.set.ClassCastExceptionWithSubListToArrayListRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.set.ClassCastExceptionWithSubListToArrayListRule">
+        <priority>2</priority>
+        <description>java.set.ClassCastExceptionWithSubListToArrayListRule.rule.msg.desc</description>
+    </rule>
+
+    <rule name="ConcurrentExceptionWithModifyOriginSubListRule" language="java"
+          message="java.set.ConcurrentExceptionWithModifyOriginSubListRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.set.ConcurrentExceptionWithModifyOriginSubListRule">
+        <priority>2</priority>
+        <description>java.set.ConcurrentExceptionWithModifyOriginSubListRule.rule.msg</description>
+    </rule>
+
+    <rule name="DontModifyInForeachCircleRule" language="java"
+          message="java.set.DontModifyInForeachCircleRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.set.DontModifyInForeachCircleRule">
+        <priority>1</priority>
+        <description>java.set.DontModifyInForeachCircleRule.rule.msg</description>
+    </rule>
+
+    <rule name="CollectionInitShouldAssignCapacityRule" language="java"
+          message="java.set.CollectionInitShouldAssignCapacityRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.set.CollectionInitShouldAssignCapacityRule">
+        <priority>3</priority>
+        <description>java.set.CollectionInitShouldAssignCapacityRule.rule.msg.desc</description>
+    </rule>
+</ruleset>

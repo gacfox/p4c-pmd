@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.gacfox.p4c</groupId>
+    <artifactId>p4c-pmd</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>p4c-pmd</name>
+    <description>Alibaba Java Coding Guidelines rules ported to PMD 7 (Java 8 / 21 compatible)</description>
+
+    <properties>
+        <maven.compiler.release>8</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <pmd.version>7.30.0</pmd.version>
+        <junit.version>5.13.4</junit.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Pin JUnit 5 (Java 8 compatible) instead of JUnit 6 pulled transitively by pmd-test 7.30.0 -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>net.sourceforge.pmd</groupId>
+            <artifactId>pmd-java</artifactId>
+            <version>${pmd.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sourceforge.pmd</groupId>
+            <artifactId>pmd-test</artifactId>
+            <version>${pmd.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+                <configuration>
+                    <release>${maven.compiler.release}</release>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <version>3.28.0</version>
+                <configuration>
+                    <targetJdk>${maven.compiler.release}</targetJdk>
+                    <printFailingErrors>true</printFailingErrors>
+                    <rulesets>
+                        <ruleset>rulesets/java/p4c-comment.xml</ruleset>
+                        <ruleset>rulesets/java/p4c-concurrent.xml</ruleset>
+                        <ruleset>rulesets/java/p4c-constant.xml</ruleset>
+                        <ruleset>rulesets/java/p4c-exception.xml</ruleset>
+                        <ruleset>rulesets/java/p4c-flowcontrol.xml</ruleset>
+                        <ruleset>rulesets/java/p4c-naming.xml</ruleset>
+                        <ruleset>rulesets/java/p4c-oop.xml</ruleset>
+                        <ruleset>rulesets/java/p4c-orm.xml</ruleset>
+                        <ruleset>rulesets/java/p4c-other.xml</ruleset>
+                        <ruleset>rulesets/java/p4c-set.xml</ruleset>
+                    </rulesets>
+                </configuration>
+                <dependencies>
+                    <!-- Self-dependency for report-only dogfooding after mvn install -->
+                    <dependency>
+                        <groupId>com.gacfox.p4c</groupId>
+                        <artifactId>p4c-pmd</artifactId>
+                        <version>${project.version}</version>
+                    </dependency>
+                </dependencies>
+                <!-- Report-only dogfooding: not bound to verify/check to avoid blocking builds -->
+            </plugin>
+        </plugins>
+    </build>
+</project>

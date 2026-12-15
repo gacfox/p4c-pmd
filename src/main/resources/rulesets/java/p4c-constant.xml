@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<ruleset name="P4cJavaConstant" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>P4C Java Constant Rules (PMD 7)</description>
+
+    <rule name="UpperEllRule"
+          language="java"
+          message="java.constant.UpperEllRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.constant.UpperEllRule">
+        <priority>3</priority>
+        <description>java.constant.UpperEllRule.rule.msg</description>
+        <example><![CDATA[
+// Violation
+long time = 1000000000000l;
+        ]]></example>
+        <example><![CDATA[
+// Correct
+long time = 1000000000000L;
+        ]]></example>
+    </rule>
+
+    <rule name="UndefineMagicConstantRule"
+          language="java"
+          message="java.constant.UndefineMagicConstantRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.constant.UndefineMagicConstantRule">
+        <priority>2</priority>
+        <description>java.constant.UndefineMagicConstantRule.rule.msg</description>
+        <example><![CDATA[
+if (status == 2) { // 2 is a magic value
+    doSomething();
+}
+        ]]></example>
+    </rule>
+</ruleset>

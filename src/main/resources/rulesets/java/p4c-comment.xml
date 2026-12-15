@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<ruleset name="P4cJavaComments" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>P4C Java Comment Rules (PMD 7)</description>
+
+    <rule name="CommentsMustBeJavadocFormatRule" language="java"
+          message="java.comment.CommentsMustBeJavadocFormatRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.comment.CommentsMustBeJavadocFormatRule">
+        <priority>3</priority>
+        <description>java.comment.CommentsMustBeJavadocFormatRule.rule.desc</description>
+    </rule>
+
+    <rule name="AbstractMethodOrInterfaceMethodMustUseJavadocRule" language="java"
+          message="java.comment.AbstractMethodOrInterfaceMethodMustUseJavadocRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.comment.AbstractMethodOrInterfaceMethodMustUseJavadocRule">
+        <priority>3</priority>
+        <description>java.comment.AbstractMethodOrInterfaceMethodMustUseJavadocRule.rule.desc</description>
+    </rule>
+
+    <rule name="ClassMustHaveAuthorRule" language="java"
+          message="java.comment.ClassMustHaveAuthorRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.comment.ClassMustHaveAuthorRule">
+        <priority>3</priority>
+        <description>java.comment.ClassMustHaveAuthorRule.rule.desc</description>
+    </rule>
+
+    <rule name="EnumConstantsMustHaveCommentRule" language="java"
+          message="java.comment.EnumConstantsMustHaveCommentRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.comment.EnumConstantsMustHaveCommentRule">
+        <priority>2</priority>
+        <description>java.comment.EnumConstantsMustHaveCommentRule.rule.msg</description>
+    </rule>
+
+    <rule name="AvoidCommentBehindStatementRule" language="java"
+          message="java.comment.AvoidCommentBehindStatementRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.comment.AvoidCommentBehindStatementRule">
+        <priority>3</priority>
+        <description>java.comment.AvoidCommentBehindStatementRule.rule.msg</description>
+    </rule>
+
+    <rule name="RemoveCommentedCodeRule" language="java"
+          message="java.comment.RemoveCommentedCodeRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.comment.RemoveCommentedCodeRule">
+        <priority>3</priority>
+        <description>java.comment.RemoveCommentedCodeRule.rule.desc</description>
+    </rule>
+</ruleset>

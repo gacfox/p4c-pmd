@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<ruleset name="P4cJavaNaming" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>P4C Java Naming Rules (PMD 7)</description>
+
+    <rule name="ClassNamingShouldBeCamelRule" language="java"
+          message="java.naming.ClassNamingShouldBeCamelRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.ClassNamingShouldBeCamelRule">
+        <priority>3</priority>
+        <description>java.naming.ClassNamingShouldBeCamelRule.rule.msg</description>
+    </rule>
+
+    <rule name="AbstractClassShouldStartWithAbstractNamingRule" language="java"
+          message="java.naming.AbstractClassShouldStartWithAbstractNamingRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.AbstractClassShouldStartWithAbstractNamingRule">
+        <priority>2</priority>
+        <description>java.naming.AbstractClassShouldStartWithAbstractNamingRule.rule.msg</description>
+    </rule>
+
+    <rule name="ExceptionClassShouldEndWithExceptionRule" language="java"
+          message="java.naming.ExceptionClassShouldEndWithExceptionRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.ExceptionClassShouldEndWithExceptionRule">
+        <priority>2</priority>
+        <description>java.naming.ExceptionClassShouldEndWithExceptionRule.rule.msg</description>
+    </rule>
+
+    <rule name="TestClassShouldEndWithTestNamingRule" language="java"
+          message="java.naming.TestClassShouldEndWithTestNamingRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.TestClassShouldEndWithTestNamingRule">
+        <priority>3</priority>
+        <description>java.naming.TestClassShouldEndWithTestNamingRule.rule.msg</description>
+    </rule>
+
+    <rule name="LowerCamelCaseVariableNamingRule" language="java"
+          message="java.naming.LowerCamelCaseVariableNamingRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.LowerCamelCaseVariableNamingRule">
+        <priority>2</priority>
+        <description>java.naming.LowerCamelCaseVariableNamingRule.rule.msg</description>
+    </rule>
+
+    <rule name="AvoidStartWithDollarAndUnderLineNamingRule" language="java"
+          message="java.naming.AvoidStartWithDollarAndUnderLineNamingRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.AvoidStartWithDollarAndUnderLineNamingRule">
+        <priority>2</priority>
+        <description>java.naming.AvoidStartWithDollarAndUnderLineNamingRule.rule.msg</description>
+    </rule>
+
+    <rule name="ConstantFieldShouldBeUpperCaseRule" language="java"
+          message="java.naming.ConstantFieldShouldBeUpperCaseRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.ConstantFieldShouldBeUpperCaseRule">
+        <priority>2</priority>
+        <description>java.naming.ConstantFieldShouldBeUpperCaseRule.rule.msg</description>
+    </rule>
+
+    <rule name="ServiceOrDaoClassShouldEndWithImplRule" language="java"
+          message="java.naming.ServiceOrDaoClassShouldEndWithImplRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.ServiceOrDaoClassShouldEndWithImplRule">
+        <priority>2</priority>
+        <description>java.naming.ServiceOrDaoClassShouldEndWithImplRule.rule.msg</description>
+    </rule>
+
+    <rule name="PackageNamingRule" language="java"
+          message="java.naming.PackageNamingRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.PackageNamingRule">
+        <priority>3</priority>
+        <description>java.naming.PackageNamingRule.rule.msg</description>
+    </rule>
+
+    <rule name="BooleanPropertyShouldNotStartWithIsRule" language="java"
+          message="java.naming.BooleanPropertyShouldNotStartWithIsRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.BooleanPropertyShouldNotStartWithIsRule">
+        <priority>2</priority>
+        <description>java.naming.BooleanPropertyShouldNotStartWithIsRule.rule.msg</description>
+    </rule>
+
+    <rule name="ArrayNamingShouldHaveBracketRule" language="java"
+          message="java.naming.ArrayNamingShouldHaveBracketRule.rule.msg"
+          class="com.gacfox.p4c.pmd.rule.naming.ArrayNamingShouldHaveBracketRule">
+        <priority>3</priority>
+        <description>java.naming.ArrayNamingShouldHaveBracketRule.rule.msg</description>
+    </rule>
+</ruleset>
