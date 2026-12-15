@@ -40,4 +40,52 @@ public class LockTest {
 }
         ]]></code>
     </test-code>
+
+    <test-code>
+        <description>declaration without initializer between lock and try</description>
+        <expected-problems>0</expected-problems>
+        <code><![CDATA[
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+public class LockTest {
+    private final Lock lock = new ReentrantLock();
+    public void good() {
+        lock.lock();
+        final int value;
+        try {
+            value = compute();
+        } finally {
+            lock.unlock();
+        }
+    }
+    private int compute() {
+        return 0;
+    }
+}
+        ]]></code>
+    </test-code>
+
+    <test-code>
+        <description>executable statement between lock and try</description>
+        <expected-problems>1</expected-problems>
+        <expected-linenumbers>6</expected-linenumbers>
+        <code><![CDATA[
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+public class LockTest {
+    private final Lock lock = new ReentrantLock();
+    public void bad() {
+        lock.lock();
+        doWork();
+        try {
+            doWork();
+        } finally {
+            lock.unlock();
+        }
+    }
+    private void doWork() {
+    }
+}
+        ]]></code>
+    </test-code>
 </test-data>

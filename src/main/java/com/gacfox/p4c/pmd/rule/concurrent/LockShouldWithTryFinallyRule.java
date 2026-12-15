@@ -21,15 +21,33 @@ public class LockShouldWithTryFinallyRule extends AbstractP4cJavaRule {
                 continue;
             }
             ASTVariableId lockVar = JavaAstUtils.resolveVariable(JavaAstUtils.getQualifier(lockCall));
-            ASTTryStatement tryStmt = i + 1 < statements.size()
-                    && statements.get(i + 1) instanceof ASTTryStatement
-                    ? (ASTTryStatement) statements.get(i + 1) : null;
+            // Harmless declarations without initializers may appear between lock() and try
+            // (a common real-world pattern, e.g. "lock(); final int x; try { x = ... } finally { unlock(); }").
+            int next = i + 1;
+            while (next < statements.size() && isHarmlessIntervening(statements.get(next))) {
+                next++;
+            }
+            ASTTryStatement tryStmt = next < statements.size()
+                    && statements.get(next) instanceof ASTTryStatement
+                    ? (ASTTryStatement) statements.get(next) : null;
             if (!hasUnlockInFinally(tryStmt, lockVar)) {
                 report(data, lockCall, "java.concurrent.LockShouldWithTryFinallyRule.violation.msg",
                         lockVar == null ? "lock" : lockVar.getName() + "." + lockCall.getMethodName());
             }
         }
         return super.visit(node, data);
+    }
+
+    private boolean isHarmlessIntervening(ASTStatement stmt) {
+        if (!(stmt instanceof ASTLocalVariableDeclaration)) {
+            return false;
+        }
+        for (ASTVariableDeclarator declarator : stmt.descendants(ASTVariableDeclarator.class).toList()) {
+            if (declarator.hasInitializer()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private ASTMethodCall extractCall(ASTStatement stmt) {
