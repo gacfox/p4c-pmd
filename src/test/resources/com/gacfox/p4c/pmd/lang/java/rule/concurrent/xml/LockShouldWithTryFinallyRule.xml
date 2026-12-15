@@ -88,4 +88,33 @@ public class LockTest {
 }
         ]]></code>
     </test-code>
+
+    <test-code>
+        <description>readLock/writeLock expression between lock and finally</description>
+        <expected-problems>0</expected-problems>
+        <code><![CDATA[
+import java.util.concurrent.locks.ReentrantReadWriteLock;
+public class LockTest {
+    private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
+    public void good() {
+        lock.readLock().lock();
+        try {
+            doWork();
+        } finally {
+            lock.readLock().unlock();
+        }
+    }
+    public void alsoGood() {
+        lock.writeLock().lock();
+        try {
+            doWork();
+        } finally {
+            lock.writeLock().unlock();
+        }
+    }
+    private void doWork() {
+    }
+}
+        ]]></code>
+    </test-code>
 </test-data>

@@ -256,6 +256,20 @@ public interface BizConstants {
         <code-ref id="LowerCamelCaseVariableNamingRuleTest14"/>
     </test-code>
 
+    <code-fragment id="enum-constants-not-checked"><![CDATA[
+public enum TraceRetentionPolicy {
+    ALL,
+    DAYS_1,
+    DAYS_3;
+}
+    ]]>
+    </code-fragment>
+    <test-code>
+        <description>Enum constants are not lowerCamelCase variables</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="enum-constants-not-checked"/>
+    </test-code>
+
 </test-data>
 
 

@@ -177,4 +177,23 @@
         <code-ref id="nested-loop"/>
     </test-code>
 
+    <code-fragment id="substring-not-accumulation">
+        <![CDATA[
+import java.util.List;
+public class Example {
+    public void fn(List<String> items) {
+        String line = "";
+        for (String item : items) {
+            line = line.substring(0, 1) + "suffix";
+        }
+    }
+}
+        ]]>
+    </code-fragment>
+    <test-code>
+        <description>concatenating a transformed value is not accumulating concatenation</description>
+        <expected-problems>0</expected-problems>
+        <code-ref id="substring-not-accumulation"/>
+    </test-code>
+
 </test-data>

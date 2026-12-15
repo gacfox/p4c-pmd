@@ -20,7 +20,7 @@ public class LockShouldWithTryFinallyRule extends AbstractP4cJavaRule {
             if (!isLockCall(lockCall)) {
                 continue;
             }
-            ASTVariableId lockVar = JavaAstUtils.resolveVariable(JavaAstUtils.getQualifier(lockCall));
+            ASTExpression lockTarget = JavaAstUtils.getQualifier(lockCall);
             // Harmless declarations without initializers may appear between lock() and try
             // (a common real-world pattern, e.g. "lock(); final int x; try { x = ... } finally { unlock(); }").
             int next = i + 1;
@@ -30,9 +30,10 @@ public class LockShouldWithTryFinallyRule extends AbstractP4cJavaRule {
             ASTTryStatement tryStmt = next < statements.size()
                     && statements.get(next) instanceof ASTTryStatement
                     ? (ASTTryStatement) statements.get(next) : null;
-            if (!hasUnlockInFinally(tryStmt, lockVar)) {
-                report(data, lockCall, "java.concurrent.LockShouldWithTryFinallyRule.violation.msg",
-                        lockVar == null ? "lock" : lockVar.getName() + "." + lockCall.getMethodName());
+            if (!hasUnlockInFinally(tryStmt, lockTarget)) {
+                String name = lockTarget == null ? "lock"
+                        : lockTarget.getText().toString() + "." + lockCall.getMethodName();
+                report(data, lockCall, "java.concurrent.LockShouldWithTryFinallyRule.violation.msg", name);
             }
         }
         return super.visit(node, data);
@@ -68,7 +69,7 @@ public class LockShouldWithTryFinallyRule extends AbstractP4cJavaRule {
                 || JavaAstUtils.isType(call.getEnclosingType(), Object.class);
     }
 
-    private boolean hasUnlockInFinally(ASTTryStatement tryStmt, ASTVariableId lockVar) {
+    private boolean hasUnlockInFinally(ASTTryStatement tryStmt, ASTExpression lockTarget) {
         if (tryStmt == null || tryStmt.getFinallyClause() == null) {
             return false;
         }
@@ -76,11 +77,29 @@ public class LockShouldWithTryFinallyRule extends AbstractP4cJavaRule {
         for (ASTBlock block : finallyClause.children(ASTBlock.class).toList()) {
             for (ASTMethodCall call : block.descendants(ASTMethodCall.class).toList()) {
                 if ("unlock".equals(call.getMethodName())
-                        && JavaAstUtils.isSameVariable(JavaAstUtils.getQualifier(call), lockVar)) {
+                        && isSameLockTarget(JavaAstUtils.getQualifier(call), lockTarget)) {
                     return true;
                 }
             }
         }
         return false;
+    }
+
+    /**
+     * Two lock expressions denote the same lock if they resolve to the same variable or, when
+     * that is not possible (e.g. {@code lock.readLock()}), have the same source text.
+     */
+    private boolean isSameLockTarget(ASTExpression a, ASTExpression b) {
+        if (a == null || b == null) {
+            return a == b;
+        }
+        if (JavaAstUtils.isSameVariable(a, b)) {
+            return true;
+        }
+        return normalize(a.getText().toString()).equals(normalize(b.getText().toString()));
+    }
+
+    private String normalize(String text) {
+        return text.replaceAll("\\s+", "");
     }
 }

@@ -23,7 +23,9 @@ public class StringConcatRule extends AbstractP4cJavaRule {
         if (!(rhs instanceof ASTInfixExpression) || ((ASTInfixExpression) rhs).getOperator() != BinaryOp.ADD) {
             return super.visit(node, data);
         }
-        boolean selfConcat = node.getOperator() == AssignmentOp.ADD_ASSIGN || containsVariable(rhs, target);
+        // Only flag true self-concatenation such as "s = s + x + \"...\""; "s = s.substring(..) + \"...\""
+        // is a single transformation, not an accumulating concatenation.
+        boolean selfConcat = node.getOperator() == AssignmentOp.ADD_ASSIGN || startsWithTarget(rhs, target);
         if (selfConcat && containsStringLiteral(rhs)) {
             ASTLoopStatement loop = JavaAstUtils.firstAncestor(node, ASTLoopStatement.class);
             if (loop != null && !isDefinedInsideLoop(target, loop)) {
@@ -41,9 +43,13 @@ public class StringConcatRule extends AbstractP4cJavaRule {
         return false;
     }
 
-    private boolean containsVariable(ASTExpression expr, ASTVariableId target) {
-        return JavaAstUtils.descendantsAndSelf(expr, net.sourceforge.pmd.lang.java.ast.ASTAssignableExpr.ASTNamedReferenceExpr.class)
-                .any(n -> JavaAstUtils.isSameVariable(n, target));
+    private boolean startsWithTarget(ASTExpression expr, ASTVariableId target) {
+        ASTExpression left = expr;
+        while (left instanceof ASTInfixExpression
+                && ((ASTInfixExpression) left).getOperator() == BinaryOp.ADD) {
+            left = ((ASTInfixExpression) left).getLeftOperand();
+        }
+        return JavaAstUtils.isSameVariable(left, target);
     }
 
     private boolean containsStringLiteral(ASTExpression expr) {

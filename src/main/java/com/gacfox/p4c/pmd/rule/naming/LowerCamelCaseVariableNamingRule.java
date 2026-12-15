@@ -20,7 +20,8 @@ public class LowerCamelCaseVariableNamingRule extends AbstractP4cJavaRule {
     @Override
     public Object visit(ASTVariableId node, Object data) {
         ASTAnnotationTypeDeclaration annotation = JavaAstUtils.firstAncestor(node, ASTAnnotationTypeDeclaration.class);
-        if (annotation != null || node.isRecordComponent()) {
+        // Enum constants are constants (UPPER_CASE), not lowerCamelCase variables.
+        if (annotation != null || node.isRecordComponent() || node.isEnumConstant()) {
             return super.visit(node, data);
         }
         ASTFieldDeclaration field = JavaAstUtils.firstAncestor(node, ASTFieldDeclaration.class);
