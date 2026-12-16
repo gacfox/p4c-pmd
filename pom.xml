@@ -92,36 +92,6 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.4</version>
             </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-pmd-plugin</artifactId>
-                <version>3.28.0</version>
-                <configuration>
-                    <targetJdk>${maven.compiler.release}</targetJdk>
-                    <printFailingErrors>true</printFailingErrors>
-                    <rulesets>
-                        <ruleset>rulesets/java/p4c-comment.xml</ruleset>
-                        <ruleset>rulesets/java/p4c-concurrent.xml</ruleset>
-                        <ruleset>rulesets/java/p4c-constant.xml</ruleset>
-                        <ruleset>rulesets/java/p4c-exception.xml</ruleset>
-                        <ruleset>rulesets/java/p4c-flowcontrol.xml</ruleset>
-                        <ruleset>rulesets/java/p4c-naming.xml</ruleset>
-                        <ruleset>rulesets/java/p4c-oop.xml</ruleset>
-                        <ruleset>rulesets/java/p4c-orm.xml</ruleset>
-                        <ruleset>rulesets/java/p4c-other.xml</ruleset>
-                        <ruleset>rulesets/java/p4c-set.xml</ruleset>
-                    </rulesets>
-                </configuration>
-                <dependencies>
-                    <!-- Self-dependency for report-only dogfooding after mvn install -->
-                    <dependency>
-                        <groupId>com.gacfox.p4c</groupId>
-                        <artifactId>p4c-pmd</artifactId>
-                        <version>${project.version}</version>
-                    </dependency>
-                </dependencies>
-                <!-- Report-only dogfooding: not bound to verify/check to avoid blocking builds -->
-            </plugin>
         </plugins>
     </build>
 </project>
