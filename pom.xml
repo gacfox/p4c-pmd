@@ -11,6 +11,30 @@
 
     <name>p4c-pmd</name>
     <description>Alibaba Java Coding Guidelines rules ported to PMD 7 (Java 8 / 21 compatible)</description>
+    <url>https://github.com/gacfox/p4c-pmd</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>gacfox</id>
+            <name>gacfox</name>
+            <url>https://github.com/gacfox</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:git://github.com/gacfox/p4c-pmd.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/gacfox/p4c-pmd.git</developerConnection>
+        <url>https://github.com/gacfox/p4c-pmd/tree/master</url>
+        <tag>HEAD</tag>
+    </scm>
 
     <properties>
         <maven.compiler.release>8</maven.compiler.release>
