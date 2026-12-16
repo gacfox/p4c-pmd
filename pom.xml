@@ -30,7 +30,7 @@
     </developers>
 
     <scm>
-        <connection>scm:git:git://github.com/gacfox/p4c-pmd.git</connection>
+        <connection>scm:git:https://github.com/gacfox/p4c-pmd.git</connection>
         <developerConnection>scm:git:ssh://git@github.com/gacfox/p4c-pmd.git</developerConnection>
         <url>https://github.com/gacfox/p4c-pmd/tree/master</url>
         <tag>HEAD</tag>
@@ -140,6 +140,17 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.12.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>false</autoPublish>
+                    <waitUntil>validated</waitUntil>
+                </configuration>
             </plugin>
         </plugins>
     </build>

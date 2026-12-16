@@ -12,13 +12,7 @@ The project provides **56 Java rules in 10 categories**, is compiled for Java 8,
 
 ## Maven Usage
 
-Install `com.gacfox.p4c:p4c-pmd:0.1.0` into your local or internal Maven repository. For a source checkout, run:
-
-```bash
-mvn clean install
-```
-
-Then add P4C-PMD as a dependency of `maven-pmd-plugin` in your project's `pom.xml`:
+Add `com.gacfox.p4c:p4c-pmd:0.1.0` from Maven Central as a dependency of `maven-pmd-plugin` in your project's `pom.xml`. For a source checkout, you can instead install it locally with `mvn clean install`.
 
 ```xml
 <plugin>
