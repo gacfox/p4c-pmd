@@ -5,7 +5,6 @@ import com.gacfox.p4c.pmd.internal.ast.JavaAstUtils;
 import net.sourceforge.pmd.lang.java.ast.ASTConstructorCall;
 import net.sourceforge.pmd.lang.java.ast.ASTExpression;
 import net.sourceforge.pmd.lang.java.ast.ASTLambdaExpression;
-import net.sourceforge.pmd.lang.java.ast.ASTMethodCall;
 
 import java.util.concurrent.*;
 
